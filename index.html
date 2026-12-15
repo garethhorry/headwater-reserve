@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Headwater Reserve — Collective Rural Land Acquisition · Deferred AI-Era Development</title>
+  <meta
+    name="description"
+    content="Collective rural land acquisition with a lawful right to reside. Confirm interest with a $500 fully refundable deposit, review cycled Australian properties and envisaged development plans, buy the scarce land together now, and defer building until AI and robotics collapse development costs."
+  />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optional Founder Preview Bar (hidden unless URL contains ?founder=1) -->
+  <aside id="founderBar" class="founder-bar" hidden aria-label="Founder preview controls">
+    <div class="founder-bar__inner">
+      <span class="mono-tag">FOUNDER MODE</span>
+      <div class="founder-bar__controls">
+        <label>
+          <span>Brand:</span>
+          <select id="founderBrandSelect"></select>
+        </label>
+        <label>
+          <span>Headline Angle:</span>
+          <select id="founderAngleSelect">
+            <option value="thesis">Angle A · Land Now, AI/Robotics Later</option>
+            <option value="residency">Angle B · Legal Right to Reside</option>
+          </select>
+        </label>
+        <button type="button" id="exportLeadsBtn" class="founder-btn">
+          Export Local Leads (<span id="leadCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Home">
+        <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="2" stroke="currentColor" stroke-width="1.3" />
+          <path d="M5 17.5C8.5 14 11.5 14 14 16.5C16.5 19 19.5 19 23 15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M5 12C9 8.5 12 8.5 14 10.5C16 12.5 19 12.5 23 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+        </svg>
+        <span>
+          <strong data-brand-name>Headwater Reserve</strong>
+          <small data-brand-descriptor>Collective Rural Land Acquisition</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#principles">The Principle</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#payments">Upfront Payments</a>
+        <a href="#dossiers">Property Cycling</a>
+        <a href="#faq">Legal &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal="deposit">
+          Confirm Interest · $500
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Editorial Hero -->
+    <section class="hero">
+      <div class="hero__media">
+        <img
+          src="assets/hero-cabin.jpg"
+          alt="Future off-grid architectural homestead set on a granite ridge overlooking Australian eucalyptus country and hills at golden hour"
+          class="hero__img"
+        />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__content">
+        <p class="eyebrow eyebrow--light" id="heroEyebrow">
+          COLLECTIVE LAND ACQUISITION · AUSTRALIA
+        </p>
+        <h1 class="hero__title" id="heroHeadline">
+          Buy the scarce land together now. Wait for AI and robotics to build it.
+        </h1>
+        <p class="hero__subtitle" id="heroSubheadline">
+          A collective rural land acquisition scheme for Australians who want real ownership and a lawful right to live on productive country — without burning $1M+ on peak 2026 construction costs. Confirm interest with a $500 fully refundable deposit, review cycled properties and envisaged development plans, and commit only when the right property is ready to purchase.
+        </p>
+
+        <div class="hero__cta-row">
+          <button type="button" class="btn btn--warm btn--lg" data-open-modal="deposit" id="heroPrimaryCta">
+            Confirm Interest ($500 Refundable)
+          </button>
+          <a href="#payments" class="btn btn--ghost-light btn--lg" id="heroSecondaryCta">
+            View Upfront Payment Schedule
+          </a>
+        </div>
+
+        <div class="hero__meta-strip">
+          <div class="meta-pill">
+            <span class="meta-pill__label">STEP 1 · ZERO OBLIGATION</span>
+            <span class="meta-pill__value">$500 Fully Refundable Interest Deposit</span>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-pill__label">LEGAL GUARANTEE</span>
+            <span class="meta-pill__value">Ownership + Lawful Right to Reside Verified First</span>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-pill__label">BUILD TIMING</span>
+            <span class="meta-pill__value">Development Deferred Until AI &amp; Robotics Drop Costs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: The Core Principle (Why Land Now, Build Later) -->
+    <section class="section section--linen" id="principles">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <p class="eyebrow">THE CORE PRINCIPLE</p>
+            <h2>Two opposing curves define the AI decade. Position on the right side of both.</h2>
+          </div>
+          <p class="lead">
+            Subscription retreats and access clubs offer <strong>no legal guarantee</strong> that you can ever move onto the land and live there. Meanwhile, buying a farm alone and building in 2026 locks millions into peak human-labor construction costs. There is a far cleaner strategy.
+          </p>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="editorial-card">
+            <span class="card-index">01 · ACQUIRE WHAT IS FINITE</span>
+            <h3>Real Ownership &amp; Lawful Residency</h3>
+            <p>
+              Fertile, water-secure Australian land with a verified legal pathway to permanent multi-household living cannot be replicated by software. Purchasing collectively lets households secure an ownership stake and legal residency pathway at a fraction of solo-farm cost.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <span class="card-index">02 · WAIT ON WHAT IS DEFLATING</span>
+            <h3>Defer Building Until Robotics Mature</h3>
+            <p>
+              Regional Australian construction sits at historic labor peaks ($4,000–$6,500+/m²). By deliberately waiting until AI engineering, autonomous earthmoving, and robotic factory prefabrication push build costs down, co-owners avoid overpaying at the top of the cycle.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <span class="card-index">03 · NEVER BUY BLIND</span>
+            <h3>Deal-by-Deal Member Opt-In</h3>
+            <p>
+              You never commit blindly to an unknown parcel. Once sufficient members confirm interest, we cycle real vetted properties with envisaged development plans — and only transact when enough members explicitly confirm they want to buy <em>that specific property</em>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Land First -> Robotics Later Visual Story -->
+    <section class="section section--sand" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">HOW THE SCHEME WORKS · FIVE CLEAR STAGES</p>
+          <h2>From a $500 refundable expression of interest to owning real country.</h2>
+        </div>
+
+        <!-- Phase A Visual Split -->
+        <div class="feature-split">
+          <figure class="feature-split__media">
+            <img
+              src="assets/raw-land-valley.jpg"
+              alt="Pristine undeveloped Australian countryside valley with natural creek, River Red Gums and rolling pasture ready for collective acquisition"
+            />
+            <figcaption class="mono-caption">
+              PHASE A · ACQUIRE CLEAN, WATER-SECURE LAND WITH VERIFIED RESIDENCY PATHWAY
+            </figcaption>
+          </figure>
+
+          <div class="feature-split__body">
+            <span class="pill-tag">STAGES 1 TO 3 · INTEREST TO ACQUISITION</span>
+            <h3>Demand forms first. Properties cycle second. Purchases happen only when a cohort confirms.</h3>
+            <ol class="step-list">
+              <li>
+                <strong>Confirm Interest ($500 Fully Refundable):</strong> Review the scheme principles and complete upfront payment schedule below. Place a $500 refundable deposit (held untouched in a separate refund account) to enter the verified buyer pool.
+              </li>
+              <li>
+                <strong>Receive Cycled Property Dossiers:</strong> Once sufficient verified members are in the pool, we begin cycling specific vetted properties — each paired with an <strong>Envisaged Development Plan</strong>, verified residency zoning pathway, and exact per-household cost.
+              </li>
+              <li>
+                <strong>Property-Sized Confirmation &amp; Transaction:</strong> Every property accommodates a different number of households depending on its acreage, water, and lawful residential capacity (e.g., 10, 16, or 24 households). Only when enough members confirm they want to proceed do we execute the purchase on behalf of those subscribing members.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Phase B Visual Split -->
+        <div class="feature-split feature-split--reverse">
+          <figure class="feature-split__media">
+            <img
+              src="assets/working-farm.jpg"
+              alt="Working Australian grazing paddocks with cattle, permanent creek, solar shed and rainwater tanks during productive holding phase"
+            />
+            <figcaption class="mono-caption">
+              PHASE B · PRODUCTIVE ZERO-DRAG HOLDING UNTIL AI &amp; ROBOTICS DROP BUILD COSTS
+            </figcaption>
+          </figure>
+
+          <div class="feature-split__body">
+            <span class="pill-tag pill-tag--ochre">STAGES 4 TO 5 · HOLD CLEANLY, BUILD LATER</span>
+            <h3>Zero rushed 2026 building debt. Keep the land productive while construction costs fall.</h3>
+            <ol class="step-list" start="4">
+              <li>
+                <strong>Productive Low-Burn Holding Period:</strong> Immediately after settlement, the land does not sit idle bleeding fees. Where suitable, paddocks are leased/agisted to a neighbouring commercial farmer to maintain pasture, offset council rates and insurance, and preserve Primary Production Land Tax exemptions.
+              </li>
+              <li>
+                <strong>Deferred AI &amp; Robotics Development Trigger:</strong> Physical development waits intentionally until AI-assisted engineering, autonomous civil equipment, and robotic modular fabrication reduce compliant turnkey build costs to our pre-agreed cost trigger (or the property's co-owners vote to commence staged development).
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Transparent Upfront Payment Schedule (Disclosed BEFORE Commitment) -->
+    <section class="section section--linen" id="payments">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <p class="eyebrow">FULL FINANCIAL TRANSPARENCY · BEFORE YOU COMMIT</p>
+            <h2>Every upfront payment milestone, laid out clearly before you choose a property.</h2>
+          </div>
+          <p class="lead">
+            No surprise cash calls. Every dollar required from initial $500 interest confirmation through to land settlement is disclosed upfront — and <strong>you never pay Stage 2–4 funds unless you actively opt into a specific cycled property</strong>.
+          </p>
+        </div>
+
+        <!-- 5-Stage Payment Ladder -->
+        <div class="payment-ladder">
+          <article class="stage-row">
+            <div class="stage-row__num">STAGE 01</div>
+            <div class="stage-row__main">
+              <h3>Interest Confirmation Deposit</h3>
+              <p>Confirms serious intent and grants full access to cycled Property Dossiers and Envisaged Development Plans. Held untouched in a separate designated refund account — never spent on startup overhead.</p>
+            </div>
+            <div class="stage-row__amount">
+              <strong>$500 flat</strong>
+              <span class="badge-green">100% Refundable Anytime</span>
+            </div>
+          </article>
+
+          <article class="stage-row">
+            <div class="stage-row__num">STAGE 02</div>
+            <div class="stage-row__main">
+              <h3>Property-Specific Due Diligence &amp; Option Fee</h3>
+              <p><strong>Paid ONLY if you opt into a specific cycled property</strong> and enough members confirm to form its cohort. Funds independent town planning verification (right to reside), water/soil/bushfire checks, legal SPV/co-ownership deeds, and a conditional purchase option.</p>
+            </div>
+            <div class="stage-row__amount">
+              <strong>$3,500 – $4,000</strong>
+              <span>Per opting-in household · Unused balance credited</span>
+            </div>
+          </article>
+
+          <article class="stage-row">
+            <div class="stage-row__num">STAGE 03</div>
+            <div class="stage-row__main">
+              <h3>Contract Exchange Deposit (10% of Household Land Share)</h3>
+              <p>Paid ONLY after independent due diligence clears and formal per-property Co-Ownership / SPV documents are executed by the confirmed purchasing group. Paid directly into an independent <strong>Solicitor's / Conveyancer's Statutory Trust Account</strong>.</p>
+            </div>
+            <div class="stage-row__amount">
+              <strong>10% of land share</strong>
+              <span>Statutory Solicitor Trust Account</span>
+            </div>
+          </article>
+
+          <article class="stage-row">
+            <div class="stage-row__num">STAGE 04</div>
+            <div class="stage-row__main">
+              <h3>Settlement Balance, Stamp Duty &amp; Acquisition Facilitation</h3>
+              <p>Remaining 90% of your household land share plus statutory stamp duty, conveyancing, and a transparent 4% acquisition &amp; structuring facilitation fee (exact figures shown in every Property Dossier prior to opt-in). Paid to the solicitor's trust account at settlement (42–90 days post-exchange).</p>
+            </div>
+            <div class="stage-row__amount">
+              <strong>90% + duty &amp; 4% fee</strong>
+              <span>Legal Title Transfers to Co-Owners / SPV</span>
+            </div>
+          </article>
+
+          <article class="stage-row stage-row--deferred">
+            <div class="stage-row__num">STAGE 05</div>
+            <div class="stage-row__main">
+              <h3>Holding Period &amp; Deferred AI/Robotics Development</h3>
+              <p>Modest annual holding contribution for rates, insurance, and administration (partially or fully offset by local grazing agistment). <strong>$0 construction capital is called today</strong> — physical development waits until AI and robotics bring turnkey build costs down to the agreed trigger.</p>
+            </div>
+            <div class="stage-row__amount">
+              <strong>$0 Build Cost Today</strong>
+              <span>Est. ~$1.1k–$1.4k/yr net holding cost</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Household Acquisition Cost Estimator -->
+        <div class="calculator-card" aria-label="Interactive Upfront Payment Estimator by Property Size">
+          <div class="calculator-card__head">
+            <div>
+              <p class="eyebrow">ILLUSTRATIVE PAYMENT ESTIMATOR</p>
+              <h3>How property size shapes household capacity and upfront payments</h3>
+              <p class="muted">
+                Each cycled property accommodates a different number of members based on acreage, water, and lawful residential yield. Select an illustrative property size below to inspect the staged household numbers.
+              </p>
+            </div>
+            <div class="calc-tabs" role="tablist" aria-label="Select property size profile">
+              <button type="button" class="calc-tab" data-profile="compact" role="tab">
+                Compact · 10 Households
+              </button>
+              <button type="button" class="calc-tab is-active" data-profile="midscale" role="tab">
+                Mid-Scale · 16 Households
+              </button>
+              <button type="button" class="calc-tab" data-profile="broadacre" role="tab">
+                Broadacre · 24 Households
+              </button>
+            </div>
+          </div>
+
+          <div class="calculator-card__body">
+            <div class="calc-breakdown" id="calcBreakdown"></div>
+            <div class="calc-summary" id="calcSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Sample Cycled Property Dossiers (Dark Architectural Section) -->
+    <section class="section section--dark" id="dossiers">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <p class="eyebrow eyebrow--warm">WHAT MEMBERS RECEIVE · PROPERTY CYCLING PREVIEW</p>
+            <h2>Illustrative Property Dossiers &amp; Envisaged Development Plans.</h2>
+          </div>
+          <p class="lead lead--light">
+            Once the verified $500 depositor pool reaches critical mass, we source and circulate real Australian properties formatted like the two illustrative examples below. Members review each dossier and freely choose <strong>Pass</strong> or <strong>Proceed</strong>.
+          </p>
+        </div>
+
+        <div class="network-grid" id="dossierGrid">
+          <!-- Populated from BRAND_CONFIG.sampleDossiers -->
+        </div>
+
+        <div class="partner-banner">
+          <div>
+            <p class="eyebrow eyebrow--warm">WHY WE VERIFY RESIDENCY RIGHTS BEFORE PURCHASE</p>
+            <h3>We never buy a single-dwelling farm and "hope council agrees later."</h3>
+            <p>
+              Standard Australian rural zones generally permit only one principal dwelling per title. Every cycled Property Dossier is pre-screened with a rural town planner to verify a lawful permanent multi-household residency pathway — such as <strong>Community Title Subdivision</strong> (NSW / QLD), <strong>contiguous multi-lot holdings with existing dwelling entitlements</strong>, or a <strong>permitted Rural Land Sharing Community</strong> — before any purchasing cohort commits to exchange.
+            </p>
+          </div>
+          <div class="partner-stats">
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>Refundable Stage 1 Deposit Before Opt-In</span>
+            </div>
+            <div class="stat-box">
+              <strong>0 Debt</strong>
+              <span>Unencumbered Raw Land Holding Design</span>
+            </div>
+            <div class="stat-box">
+              <strong>AI Trigger</strong>
+              <span>Build Deferred Until Robotics Cut Costs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Governance, Legal Right to Reside & FAQ -->
+    <section class="section section--linen" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">LEGAL CLARITY &amp; GOVERNANCE</p>
+          <h2>Straight answers on residency rights, Australian law, and deferred building.</h2>
+          <p class="muted">
+            Buying land collectively in Australia requires rigorous planning, trust-account hygiene, and corporate compliance. Here is exactly how the scheme is engineered from Day 1.
+          </p>
+          <button type="button" class="btn btn--primary" data-open-modal="deposit">
+            Confirm Interest ($500 Refundable)
+          </button>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is my legal right to take up residence on the land actually guaranteed?</summary>
+            <p>
+              Unlike rental memberships or hospitality clubs, you are acquiring a <strong>legal ownership interest in the land itself</strong> — and we only cycle properties that have a town-planner-verified pathway to permanent multi-household living (such as individual freehold lots via a <strong>Community Title Scheme</strong>, a <strong>contiguous multi-lot rural holding with existing dwelling entitlements</strong>, or a council-permitted <strong>Rural Land Sharing Community</strong>). You inspect the planning verification in the Property Dossier before committing to purchase.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if I don't like the first few properties cycled to the group?</summary>
+            <p>
+              You simply click <strong>Pass</strong> and stay in the buyer pool for subsequent properties — or request a <strong>100% instant refund</strong> of your $500 deposit at any time prior to opting into a specific property. Your $500 deposit is held untouched in a separate designated account and never spent on company overhead.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why wait for AI and robotics to develop the property instead of building right away?</summary>
+            <p>
+              Because human construction labor, regional builder margins, and civil earthworks in 2026 are near all-time highs — routinely adding $500k–$900k+ per household on top of land cost. Good water-secure land is scarce right now; building labor is not. By acquiring the land cleanly today (with zero construction debt) and holding it productively via commercial grazing agistment, co-owners capture scarce land at raw prices while waiting for robotic prefab factories, autonomous earthmoving, and cheaper off-grid solar/batteries to slash build costs.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if I need to live on the land earlier — or want to sell my share?</summary>
+            <p>
+              Each property's Co-Ownership Deed establishes three clear rules before settlement: (1) an objective <strong>AI/Robotics Build-Cost Trigger</strong> (e.g., compliant turnkey build cost falling ≥40% in real terms vs. 2026 baseline) reviewed annually; (2) a supermajority co-owner vote option to bring staged development forward (and individual build flexibility on Community Title / multi-lot parcels); and (3) a structured <strong>Right of First Refusal (ROFR)</strong> resale pathway allowing any co-owner to exit cleanly to existing co-owners, the verified buyer pool, or the open market.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How are transactions structured under Australian ASIC and real estate laws?</summary>
+            <p>
+              Stage 1 ($500 refundable deposit) confirms buyer-pool interest only — no property is offered or pooled at Stage 1. When a specific property cohort forms, the acquisition is executed through a compliant Australian legal structure tailored to that transaction (such as a ring-fenced Section 708 Wholesale Co-Ownership SPV under an AFSL Corporate Authorised Representative, or direct multi-lot co-purchase facilitated alongside a licensed NSW/QLD rural buyers' agent), with all Stage 3 &amp; Stage 4 land purchase funds paid strictly into an independent Australian <strong>Solicitor's Statutory Trust Account</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need cash or home equity to fund a raw land share?</summary>
+            <p>
+              Usually yes — Australian retail banks rarely issue individual residential mortgages over shared unsubdivided land prior to individual Community Title issuance. Most participating households plan to fund their ~$110k–$175k raw land share via savings or existing home-equity redraw, which keeps the acquired property <strong>100% debt-free</strong> and immune to bank foreclosure during economic turbulence.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <section class="closing-cta">
+      <div class="container closing-cta__inner">
+        <p class="eyebrow eyebrow--warm">STEP 1 · CONFIRM INTEREST · 100% REFUNDABLE</p>
+        <h2>Lock in scarce land together. Let AI and robotics bring the build cost to you.</h2>
+        <p>
+          Join the verified buyer pool with a $500 fully refundable deposit. Once sufficient households confirm interest, we begin cycling vetted Australian properties and envisaged development plans directly to members.
+        </p>
+        <div class="closing-cta__actions">
+          <button type="button" class="btn btn--warm btn--lg" data-open-modal="deposit">
+            Confirm Interest ($500 Refundable)
+          </button>
+          <a href="#payments" class="btn btn--ghost-light btn--lg">
+            Review Upfront Payments Again
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-brand-name>Headwater Reserve</strong>
+        <p class="footer-sub" data-brand-descriptor>Collective Rural Land Acquisition</p>
+        <p class="footer-meta">Melbourne, Victoria · Sourcing Across Southern NSW &amp; Regional QLD</p>
+      </div>
+      <div class="footer-legal">
+        <p>
+          <strong>Important Notice (Expression of Interest Phase):</strong> This website outlines the principles and staged payment framework of a proposed collective rural land acquisition scheme currently gathering verified buyer interest and completing formal Australian legal, AFSL/s708, buyers'-agent, and town-planning structuring. No specific property, financial product, or managed investment scheme interest is being offered for purchase on this page. All Stage 1 $500 deposits are held separately, remain 100% refundable prior to opting into a specific property, and all future property acquisitions will proceed only under formal legal documentation and independent solicitor trust-account settlement.
+        </p>
+        <p class="footer-copy">
+          &copy; 2026 <span data-brand-name>Headwater Reserve</span>. All rights reserved. ·
+          <a href="mailto:enquiries@headwaterreserve.com.au" id="footerEmailLink">enquiries@headwaterreserve.com.au</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirm Interest & $500 Refundable Deposit Modal -->
+  <div class="modal-backdrop" id="applyModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close interest form">
+        &times;
+      </button>
+
+      <div id="modalFormState">
+        <p class="eyebrow">STAGE 1 · VERIFIED BUYER POOL</p>
+        <h2 id="modalTitle">Confirm Interest ($500 Fully Refundable)</h2>
+        <p class="modal-intro">
+          Tell us your target land budget and regional preference so we cycle properties matched to the buyer pool. Your $500 deposit is <strong>100% refundable at any time</strong> before you opt into a specific property.
+        </p>
+
+        <form id="interestForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fullName">Full Name *</label>
+              <input id="fullName" name="fullName" type="text" required placeholder="Alex Mercer" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address *</label>
+              <input id="email" name="email" type="email" required placeholder="alex@domain.com.au" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="location">Current City &amp; State *</label>
+              <input id="location" name="location" type="text" required placeholder="e.g. Melbourne, VIC" />
+            </div>
+            <div class="form-field">
+              <label for="preferredRegion">Preferred Property Corridor *</label>
+              <select id="preferredRegion" name="preferredRegion">
+                <option value="Southern NSW (3.5-5 hrs from Melbourne)" selected>Southern NSW (3.5–5 hrs from Melbourne)</option>
+                <option value="Regional Queensland (Subtropical)">Regional Queensland (South Burnett / Gympie / Hinterland)</option>
+                <option value="Open to Best Land & Residency Pathway">Open to Best Value NSW or QLD Property</option>
+                <option value="Victoria / Tasmania Only">Victoria / Tasmania Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="landBudget">Target Raw Land Share Budget (Cash / Equity) *</label>
+              <select id="landBudget" name="landBudget">
+                <option value="$75k - $115k">$75,000 – $115,000</option>
+                <option value="$115k - $175k" selected>$115,000 – $175,000 (Core Target)</option>
+                <option value="$175k - $250k">$175,000 – $250,000</option>
+                <option value="$250k+">$250,000+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="investorStatus">Australian Wholesale / s708 Eligibility (Helps Structuring)</label>
+              <select id="investorStatus" name="investorStatus">
+                <option value="Unsure / Retail">Standard Retail Buyer / Unsure</option>
+                <option value="Likely s708 ($2.5M net assets or $250k income x2 yrs)">Eligible Wholesale (s708: $2.5M net assets or $250k income ×2 yrs)</option>
+                <option value="Prefer Individual Freehold / Community Title Lot">Prefer Direct Individual Freehold / Community Title Lot</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="horizon">Expected Residency / Development Horizon</label>
+            <select id="horizon" name="horizon">
+              <option value="Wait for AI/robotics cost drop (3-7+ yrs)" selected>Happy to wait for AI &amp; robotics build-cost drop (3–7+ yrs)</option>
+              <option value="Medium-term transition (2-4 yrs)">Potential transition within 2–4 years if needed</option>
+              <option value="Long-term family land hedge (7-15+ yrs)">Long-term generational land hedge (7–15+ yrs)</option>
+            </select>
+          </div>
+
+          <fieldset class="intent-group">
+            <legend>Confirm Stage 1 Commitment *</legend>
+            <label class="intent-option">
+              <input type="radio" name="depositConfirm" value="confirm_500_deposit" checked />
+              <span>
+                <strong>Confirm Interest with $500 Fully Refundable Deposit</strong>
+                <small>I have reviewed the 5-stage upfront payment schedule and want to place a 100% refundable $500 deposit to enter the verified property-cycling pool.</small>
+              </span>
+            </label>
+            <label class="intent-option">
+              <input type="radio" name="depositConfirm" value="briefing_first" />
+              <span>
+                <strong>Attend a Founder Briefing First (Before Placing $500 Deposit)</strong>
+                <small>Send me the full Scheme Principles Pack and invite me to the next live Q&amp;A briefing.</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="notes">Non-negotiables for your ideal property or questions? (Optional)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="e.g. permanent creek/bore water, drive time from Melbourne, household count preference..."></textarea>
+          </div>
+
+          <p class="form-error" id="formError" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--full" id="submitInterestBtn">
+            Confirm Interest &amp; Join Buyer Pool
+          </button>
+          <p class="form-footnote">
+            Strictly confidential · 100% refundable prior to opting into any cycled property.
+          </p>
+        </form>
+      </div>
+
+      <div id="modalSuccessState" class="modal-success" hidden>
+        <span class="pill-tag">INTEREST RECORDED</span>
+        <h2 id="successHeading">You're queued for the verified buyer pool.</h2>
+        <p id="successBody"></p>
+        <div class="success-next-box" id="successNextBox"></div>
+        <button type="button" class="btn btn--primary" id="doneModalBtn">Return to Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="brand-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

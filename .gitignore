@@ -1,0 +1,4 @@
+# Keep internal docs and unused draft assets out of the public Pages repo
+README.md
+assets/*.svg
+assets/farm-table.jpg
