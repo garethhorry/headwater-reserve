@@ -27,7 +27,7 @@
     const emailLink = document.getElementById("footerEmailLink");
     if (emailLink) {
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const derivedEmail = name === cfg.activeBrand ? cfg.email : `enquiries@${slug}.com.au`;
+      const derivedEmail = name === cfg.activeBrand ? cfg.email : `interested@${slug}.com.au`;
       emailLink.textContent = derivedEmail;
       emailLink.href = `mailto:${derivedEmail}`;
     }
@@ -250,6 +250,8 @@
     if (formError) formError.hidden = true;
 
     const record = {
+      _subject: `[${activeBrand} · Interested] ${fullName} — ${String(data.get("landBudget") || "")} (${location})`,
+      _replyto: email,
       timestamp: new Date().toISOString(),
       brand: activeBrand,
       angle: activeAngle,

@@ -7,7 +7,7 @@
 window.BRAND_CONFIG = {
   activeBrand: "Headwater Reserve",
   descriptor: "Collective Rural Land Acquisition",
-  email: "enquiries@headwaterreserve.com.au",
+  email: "interested@headwaterreserve.com.au",
   coordinates: "AUSTRALIA · SOUTHERN NSW & REGIONAL QLD CORRIDORS",
   depositAmountAud: 500,
 
