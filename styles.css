@@ -1225,10 +1225,13 @@ p {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .main-nav {
     display: none;
   }
+}
+
+@media (max-width: 980px) {
 
   .section-header--split,
   .feature-split,
