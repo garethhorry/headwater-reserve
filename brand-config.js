@@ -12,8 +12,9 @@ window.BRAND_CONFIG = {
   coordinates: "AUSTRALIA · SOUTHERN NSW & REGIONAL QLD CORRIDORS",
   depositAmountAud: 500,
 
-  // Live Gate 1 form capture endpoint (zero-cost AJAX email relay; swap to Formspree or interested@headwaterreserve.com.au anytime)
-  webhookUrl: "https://formsubmit.co/ajax/garethhorry@palinome.com",
+  // Paste your Formspree endpoint URL below (e.g. "https://formspree.io/f/xxxxxxxx") for instant live capture.
+  // While blank, submissions show a 1-click pre-filled email button straight to garethhorry@palinome.com.
+  webhookUrl: "",
   stripeDepositUrl: "",  // Optional: Stripe Payment Link for $500 fully refundable interest deposit
 
   // Shortlisted Australian brand candidates for live preview (?founder=1)

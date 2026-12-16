@@ -252,7 +252,6 @@
     const record = {
       _subject: `[${activeBrand} · Interested] ${fullName} — ${String(data.get("landBudget") || "")} (${location})`,
       _replyto: email,
-      _template: "table",
       timestamp: new Date().toISOString(),
       brand: activeBrand,
       angle: activeAngle,
@@ -319,6 +318,28 @@
           Lock your verified buyer-pool position below to receive cycled Property Dossiers and Envisaged Development Plans.<br/><br/>
           <a href="${cfg.stripeDepositUrl}" target="_blank" rel="noopener" class="btn btn--warm btn--sm">
             Place Refundable ${fmtAud(cfg.depositAmountAud)} Deposit →
+          </a>
+        `;
+      } else if (!cfg.webhookUrl) {
+        const mailBody = [
+          `Name: ${record.fullName}`,
+          `Email: ${record.email}`,
+          `Location: ${record.location}`,
+          `Preferred Corridor: ${record.preferredRegion}`,
+          `Target Raw Land Budget: ${record.landBudget}`,
+          `s708 / Ownership Preference: ${record.investorStatus}`,
+          `Residency Horizon: ${record.horizon}`,
+          `Stage 1 Choice: ${wantsDeposit ? "Confirm Interest ($500 Fully Refundable Deposit)" : "Attend Founder Briefing First"}`,
+          record.notes ? `Notes: ${record.notes}` : ""
+        ]
+          .filter(Boolean)
+          .join("\n");
+        const mailtoHref = `mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(record._subject)}&body=${encodeURIComponent(mailBody)}`;
+        nextBox.innerHTML = `
+          <strong>Final Step — Send Your Confirmation Directly:</strong><br/>
+          Click below to open a pre-filled confirmation email to <strong>${cfg.email}</strong> so we can log your spot and send Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit instructions.<br/><br/>
+          <a href="${mailtoHref}" class="btn btn--warm btn--sm">
+            Send Confirmation Email to ${cfg.email} →
           </a>
         `;
       } else {
