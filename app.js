@@ -276,13 +276,25 @@
 
     if (cfg.webhookUrl) {
       try {
-        await fetch(cfg.webhookUrl, {
+        const res = await fetch(cfg.webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(record)
         });
+        if (!res.ok) {
+          throw new Error(`Submission returned HTTP ${res.status}`);
+        }
       } catch (err) {
         console.warn("Webhook submission failed; lead preserved locally:", err);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Confirm Interest & Join Buyer Pool";
+        }
+        if (formError) {
+          formError.textContent = `Could not submit automatically right now — please try again or email ${cfg.email} directly.`;
+          formError.hidden = false;
+        }
+        return;
       }
     }
 
