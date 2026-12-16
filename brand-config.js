@@ -7,8 +7,8 @@
 window.BRAND_CONFIG = {
   activeBrand: "Headwater Reserve",
   descriptor: "Collective Rural Land Acquisition",
-  // Temporary mailbox while in Gate 1 validation (swap to interested@headwaterreserve.com.au once domain is registered)
-  email: "garethhorry@palinome.com",
+  // Branded Headwater Reserve address (Cloudflare Email Routing -> garethhorry@palinome.com -> Headwater Reserve folder)
+  email: "interested@headwaterreserve.com",
   coordinates: "AUSTRALIA · SOUTHERN NSW & REGIONAL QLD CORRIDORS",
   depositAmountAud: 500,
 
