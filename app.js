@@ -252,6 +252,7 @@
     const record = {
       _subject: `[${activeBrand} · Interested] ${fullName} — ${String(data.get("landBudget") || "")} (${location})`,
       _replyto: email,
+      _template: "table",
       timestamp: new Date().toISOString(),
       brand: activeBrand,
       angle: activeAngle,

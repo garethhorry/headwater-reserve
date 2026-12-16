@@ -7,13 +7,14 @@
 window.BRAND_CONFIG = {
   activeBrand: "Headwater Reserve",
   descriptor: "Collective Rural Land Acquisition",
-  email: "interested@headwaterreserve.com.au",
+  // Temporary mailbox while in Gate 1 validation (swap to interested@headwaterreserve.com.au once domain is registered)
+  email: "garethhorry@palinome.com",
   coordinates: "AUSTRALIA · SOUTHERN NSW & REGIONAL QLD CORRIDORS",
   depositAmountAud: 500,
 
-  // Optional live Gate 1 integrations (leave blank for local testing / founder preview mode)
-  webhookUrl: "",        // e.g. "https://formspree.io/f/your-id" or Supabase Edge Function URL
-  stripeDepositUrl: "",  // e.g. Stripe Payment Link for $500 fully refundable interest deposit
+  // Live Gate 1 form capture endpoint (zero-cost AJAX email relay; swap to Formspree or interested@headwaterreserve.com.au anytime)
+  webhookUrl: "https://formsubmit.co/ajax/garethhorry@palinome.com",
+  stripeDepositUrl: "",  // Optional: Stripe Payment Link for $500 fully refundable interest deposit
 
   // Shortlisted Australian brand candidates for live preview (?founder=1)
   brandOptions: [
