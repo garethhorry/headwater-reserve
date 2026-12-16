@@ -27,7 +27,7 @@
     const emailLink = document.getElementById("footerEmailLink");
     if (emailLink) {
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const derivedEmail = name === cfg.activeBrand ? cfg.email : `interested@${slug}.com.au`;
+      const derivedEmail = name === cfg.activeBrand ? cfg.email : `interested@${slug}.com`;
       emailLink.textContent = derivedEmail;
       emailLink.href = `mailto:${derivedEmail}`;
     }
