@@ -2013,7 +2013,7 @@ p {
   }
 
   .hide-sm {
-    display: none;
+    display: none !important;
   }
 
   .form-field {
