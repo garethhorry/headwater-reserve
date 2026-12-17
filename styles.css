@@ -939,6 +939,10 @@ p {
   margin-bottom: 0.3rem;
 }
 
+.nowrap-amount {
+  white-space: nowrap;
+}
+
 .stage-row__amount > span:not(.badge-green) {
   display: block;
   font-size: 0.78rem;
@@ -1688,6 +1692,21 @@ p {
   line-height: 1.45;
 }
 
+.form-note {
+  background: var(--linen);
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.65rem 0.85rem;
+  margin: 0.2rem 0 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #2f3833;
+}
+
+.form-note strong {
+  color: var(--eucalyptus);
+}
+
 .form-error {
   color: #a62626;
   font-size: 0.86rem;
@@ -1983,6 +2002,14 @@ p {
 @media (max-width: 640px) {
   .brand-mark small {
     display: none;
+  }
+
+  .brand-mark--back small {
+    display: block;
+  }
+
+  .form-field {
+    margin-bottom: 0.72rem;
   }
 
   .form-row,

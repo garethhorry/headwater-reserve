@@ -98,7 +98,7 @@
         <div class="calc-line">
           <div>
             Stage 1 · Interest Confirmation Deposit
-            <small>100% refundable prior to opting into a property · Credited toward acquisition at settlement</small>
+            <small>Recorded under a unique Receipt ID · 100% fully &amp; immediately refundable prior to opting into a property</small>
           </div>
           <strong>${fmtAud(stage1)}</strong>
         </div>
@@ -158,7 +158,7 @@
           <span class="eyebrow">ALL-IN LAND ACQUISITION / HOUSEHOLD</span>
           <strong>${fmtAud(totalAllIn)}</strong>
           <p>
-            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(stage1)} (100% refundable)</strong> is requested to enter the verified property-cycling pool — or start with a free founder Zoom briefing.
+            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(stage1)} (100% fully &amp; immediately refundable)</strong> is requested once custody opens — or start with a free founder Zoom briefing.
           </p>
           <div class="calc-summary__actions">
             <button
@@ -167,7 +167,7 @@
               data-open-modal="deposit"
               data-source="estimator-${p.id}-deposit"
             >
-              Join Buyer Pool (${fmtAud(stage1)} Refundable)
+              Join Buyer Pool (${fmtAud(stage1)} · Immediately Refundable)
             </button>
             <button
               type="button"
@@ -296,12 +296,12 @@
     if (modalTitle) {
       modalTitle.textContent = isBriefing
         ? "Get the Principles Pack & Zoom Briefing Invite"
-        : "Join the Verified Buyer Pool ($500 Refundable)";
+        : "Join the Verified Buyer Pool ($500 · Immediately Refundable)";
     }
     if (modalIntro) {
       modalIntro.textContent = isBriefing
         ? "Receive the full Scheme Principles Pack and an invite to our next live Melbourne / National Zoom Q&A — zero cost, zero obligation."
-        : "Share your corridor and budget so we cycle matched properties. Stage 1 $500 deposits are held separately and remain 100% refundable prior to opting into a property.";
+        : "Share your corridor and budget so we cycle matched properties. No payment is taken today; Stage 1 $500 deposits are recorded under a unique Receipt ID and are 100% immediately refundable prior to property opt-in.";
     }
     if (submitBtn && !submitBtn.disabled) {
       submitBtn.textContent = isBriefing
@@ -513,16 +513,16 @@
       } else if (wantsDeposit) {
         nextBox.innerHTML = `
           <strong>What happens next:</strong><br/>
-          1. Within 48 hours we'll email you from <strong>${cfg.email}</strong> with the full Scheme Principles Pack, an invite to our next live founder Q&amp;A, and segregated Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody verification opens.<br/>
-          2. Once ~50+ verified households form a corridor pool and legal/planning structuring completes, we begin cycling vetted Australian Property Dossiers matched to your corridor and budget.<br/>
-          3. Pass freely on any property, or request a 100% refund of any Stage 1 deposit within 5 business days prior to opting into a property.
+          1. Within 48 hours we'll email you from <strong>${cfg.email}</strong> with the full Scheme Principles Pack, an invite to our next live founder Q&amp;A, and segregated Stage 1 ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody verification opens.<br/>
+          2. Every Stage 1 deposit is logged under a unique Receipt ID in our segregated refund ledger — never spent on startup overhead.<br/>
+          3. Pass freely on any cycled property, or trigger a <strong>100% immediate, automated refund</strong> (zero fees deducted; single-use verified lock prevents duplicate refunds) at any point prior to opting into a property.
         `;
       } else {
         nextBox.innerHTML = `
           <strong>What happens next (zero cost, zero obligation):</strong><br/>
           1. Within 48 hours we'll send the full <strong>Scheme Principles Pack</strong> and the calendar invite for our next live Melbourne / National Zoom Q&amp;A from <strong>${cfg.email}</strong>.<br/>
           2. Bring any tough questions on Australian legal structuring, NSW/QLD residency pathways, or raw-land financing.<br/>
-          3. Only consider placing a 100% refundable ${fmtAud(cfg.depositAmountAud)} deposit later if the principles and numbers make complete sense to you.
+          3. Only consider placing a 100% immediately refundable ${fmtAud(cfg.depositAmountAud)} deposit later if the principles and numbers make complete sense to you.
         `;
       }
     }

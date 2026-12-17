@@ -13,45 +13,66 @@
   <link rel="stylesheet" href="styles.css" />
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "494bf27533f34a3badcfbc9957136fc1"}'></script>
   <style>
-    .legal-doc { max-width: 780px; margin: 3.5rem auto 5rem; background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: clamp(1.75rem, 4vw, 3rem); }
+    .legal-doc { max-width: 780px; margin: 3rem auto 4.5rem; background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: clamp(1.6rem, 4vw, 3rem); }
     .legal-doc h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 0.6rem; }
     .legal-doc h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.6rem; color: var(--eucalyptus); }
     .legal-doc p, .legal-doc li { font-size: 0.95rem; color: #2f3833; line-height: 1.7; }
+    .legal-doc ul { padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
+    .legal-doc li { margin-bottom: 0.45rem; }
     .draft-notice { background: #fdf2e6; border: 1px solid rgba(168,85,48,0.35); border-radius: 6px; padding: 1rem 1.2rem; margin: 1.25rem 0 1.75rem; font-size: 0.88rem; color: #7a3b18; }
+    .guarantee-box { background: rgba(24, 40, 32, 0.06); border-left: 3px solid var(--eucalyptus); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1rem 0 1.25rem; font-size: 0.92rem; color: var(--eucalyptus); }
   </style>
 </head>
-<body>
+<body data-page="subpage">
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-mark">
+      <a href="index.html" class="brand-mark brand-mark--back">
         <strong>Headwater Reserve</strong>
         <small>← Back to Overview</small>
       </a>
-      <a href="privacy.html" class="btn btn--sm btn--primary">Privacy Policy</a>
+      <div class="header-actions">
+        <a href="about.html" class="btn btn--sm btn--outline">About Us</a>
+        <a href="privacy.html" class="btn btn--sm btn--primary">Privacy Policy</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <article class="legal-doc">
       <p class="eyebrow">STAGE 1 · EXPRESSION OF INTEREST TERMS</p>
-      <h1>Stage 1 Refundable Deposit Terms &amp; Conditions</h1>
-      <p class="muted">Effective Date: 16 December 2026 · Melbourne, Victoria, Australia</p>
+      <h1>Stage 1 Fully &amp; Immediately Refundable Deposit Terms</h1>
+      <p class="muted">Effective Date: 17 December 2026 · Melbourne, Victoria, Australia</p>
 
       <div class="draft-notice">
-        <strong>Pre-Launch Transparency Notice:</strong> These plain-English Stage 1 terms govern initial expression-of-interest registrations prior to formal property cycling. Full Australian corporate/financial services legal sign-off completes prior to any binding property acquisition or Stage 2 opt-in.
+        <strong>Pre-Launch Transparency Notice:</strong> These plain-English Stage 1 terms govern buyer-pool interest registrations. No Stage 1 $500 payment is collected until formal Australian legal safe-harbour custody verification is complete, and full Australian corporate/financial services legal sign-off completes prior to any property cycling or Stage 2 opt-in.
       </div>
 
       <h2>1. Purpose of the $500 AUD Stage 1 Deposit</h2>
       <p>Placing a $500 AUD Stage 1 Interest Confirmation Deposit confirms serious interest in joining the verified buyer pool so we may source and circulate vetted Australian rural Property Dossiers and Envisaged Development Plans. Paying a Stage 1 Deposit does <strong>not</strong> purchase land, does <strong>not</strong> commit you to buy any property, and does <strong>not</strong> constitute an offer of a financial product or Managed Investment Scheme interest under the <em>Corporations Act 2001 (Cth)</em>.</p>
 
-      <h2>2. Custody &amp; Segregation</h2>
-      <p>All Stage 1 Deposits are held strictly in a separate designated refund account and are never commingled with startup operating expenses, marketing, or overhead. Stage 1 Deposits do not earn interest.</p>
+      <h2>2. Auditable Deposit Recording &amp; Strict Custody Segregation</h2>
+      <p>Every Stage 1 Deposit received is recorded automatically in a dedicated, append-only deposit ledger with:</p>
+      <ul>
+        <li>A unique <strong>Deposit Receipt ID</strong> (e.g., <code>HR-DEP-2027-0001</code>) emailed immediately upon receipt;</li>
+        <li>Your registered name, email address, preferred corridor, exact timestamp, and payment processor transaction ID;</li>
+        <li>A live status tracked strictly through one lifecycle: <code>HELD</code> → <code>REFUNDED</code> (or <code>CREDITED_TO_STAGE_2</code> if you later opt into a property).</li>
+      </ul>
+      <p>All Stage 1 Deposits are held strictly in a separate designated refund account and are <strong>never</strong> commingled with startup operating expenses, marketing, or overhead. Stage 1 Deposits do not earn interest.</p>
 
-      <h2>3. Unconditional 100% Refund Guarantee</h2>
-      <p>You may request a <strong>100% full refund of your $500 AUD deposit at any time</strong> prior to executing a formal Property-Specific Stage 2 Due Diligence &amp; Option Agreement. Simply email <a href="mailto:interested@headwaterreserve.com" style="text-decoration:underline;">interested@headwaterreserve.com</a> with subject <code>Refund Request — Stage 1 Deposit</code> from your registered email. Refunds are processed within <strong>5 business days</strong> with zero fees deducted. If Headwater Reserve elects not to proceed to property cycling, 100% of deposits are automatically refunded within 10 business days.</p>
+      <h2>3. Unconditional, Immediate &amp; Single-Use Automated 100% Refund Guarantee</h2>
+      <div class="guarantee-box">
+        <strong>100% Fully &amp; Immediately Refundable · Zero Fees Deducted:</strong> You may request a full $500 AUD refund at any time prior to executing a Property-Specific Stage 2 Due Diligence &amp; Option Agreement.
+      </div>
+      <p>When Stage 1 deposit intake is active, refunds operate via a verified, automated self-service workflow:</p>
+      <ul>
+        <li><strong>Immediate Automated Initiation:</strong> Submit your unique Deposit Receipt ID and confirm ownership via a one-time verification code sent to your registered email address (or email <a href="mailto:interested@headwaterreserve.com" style="text-decoration:underline;">interested@headwaterreserve.com</a> from your registered email). Once verified, the full <strong>$500.00 AUD</strong> refund is initiated <strong>immediately and automatically</strong> back to your original payment method with <strong>zero administrative or processing fees deducted</strong>.</li>
+        <li><strong>Single-Refund-Only Enforcement:</strong> Every deposit record is protected by an atomic database state lock and payment-gateway idempotency key so each deposit can <strong>only ever be refunded once</strong> (preventing duplicate refunds or replay errors) and an immutable refund receipt is emailed to you automatically.</li>
+        <li><strong>Bank / Card Clearing Timing:</strong> Headwater Reserve initiates the refund immediately; final posting to your card statement or bank account depends solely on standard Australian card-network or bank clearing times (typically instant to 2–5 business days depending on your bank).</li>
+        <li><strong>Automatic Wind-Down Refund:</strong> If Headwater Reserve elects not to proceed to property cycling, 100% of all held Stage 1 Deposits are automatically refunded in full to every depositor's original payment method.</li>
+      </ul>
 
       <h2>4. Zero Obligation on Cycled Properties</h2>
-      <p>For every cycled Property Dossier, you may freely elect to: (a) Confirm Proceed into Stage 2 under separate formal legal agreements, (b) Pass and remain in the buyer pool, or (c) Exit and receive a 100% refund. If you opt into a property, your $500 deposit is credited in full toward your Stage 2/4 contribution.</p>
+      <p>For every cycled Property Dossier, you may freely elect to: (a) Confirm Proceed into Stage 2 under separate formal legal agreements, (b) Pass and remain in the buyer pool, or (c) Exit and receive an immediate 100% refund. If you opt into a property, your $500 deposit status moves to <code>CREDITED_TO_STAGE_2</code> and is credited in full toward your acquisition contribution.</p>
 
       <h2>5. Statutory Trust Account &amp; Legal Prerequisites</h2>
       <p>No property purchase proceeds unless formal Australian legal structuring, licensed rural buyers' agency oversight, and rural town-planner residency pre-screening are complete. All Stage 3 (10% exchange) and Stage 4 (settlement balance) purchase funds are paid exclusively into an independent Australian <strong>Solicitor's or Conveyancer's Statutory Trust Account</strong>.</p>
@@ -60,5 +81,25 @@
       <p>Governed by the laws of Victoria, Australia. Nothing in these terms limits any non-excludable consumer rights under the Australian Consumer Law (ACL).</p>
     </article>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Headwater Reserve</strong>
+        <p class="footer-sub">Collective Rural Land Acquisition</p>
+        <p class="footer-meta">Melbourne, Victoria · Sourcing Across South Coast NSW, Southern NSW &amp; Regional QLD</p>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-copy">
+          &copy; 2026 Headwater Reserve. All rights reserved. ·
+          <a href="index.html">Home</a> ·
+          <a href="about.html">About Us</a> ·
+          <a href="terms.html">Stage 1 Refund Terms</a> ·
+          <a href="privacy.html">Privacy Policy</a> ·
+          <a href="mailto:interested@headwaterreserve.com">interested@headwaterreserve.com</a>
+        </p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
