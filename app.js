@@ -5,10 +5,21 @@
   if (!cfg) return;
 
   const STORAGE_KEY = "resilient_land_buyer_pool_v2";
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const params = new URLSearchParams(window.location.search);
+
   let activeAngle = params.get("angle") === "residency" ? "residency" : "thesis";
-  let activeBrand = params.get("brand") || cfg.activeBrand;
+  const activeBrand = cfg.activeBrand;
   let activeProfile = "midscale";
+  let currentStep = 1;
+  let modalSource = "direct";
+
+  const utmMeta = {
+    utm_source: params.get("utm_source") || "",
+    utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "",
+    referrer: document.referrer || ""
+  };
 
   const fmtAud = (n) => "$" + Math.round(n).toLocaleString("en-AU");
 
@@ -16,7 +27,6 @@
      1. Brand & Angle Application
      ------------------------------------------------------------------------ */
   function applyBrand(name) {
-    activeBrand = name;
     document.title = `${name} — ${cfg.descriptor}`;
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
       el.textContent = name;
@@ -26,10 +36,8 @@
     });
     const emailLink = document.getElementById("footerEmailLink");
     if (emailLink) {
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const derivedEmail = name === cfg.activeBrand ? cfg.email : `interested@${slug}.com`;
-      emailLink.textContent = derivedEmail;
-      emailLink.href = `mailto:${derivedEmail}`;
+      emailLink.textContent = cfg.email;
+      emailLink.href = `mailto:${cfg.email}`;
     }
   }
 
@@ -48,7 +56,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive Upfront Payment Estimator (By Property Size)
+     2. Interactive Upfront Payment Estimator (Exact 2026 Reconciliation)
      ------------------------------------------------------------------------ */
   function renderEstimator(profileKey) {
     const p = cfg.propertyProfiles[profileKey] || cfg.propertyProfiles.midscale;
@@ -60,12 +68,25 @@
       btn.setAttribute("aria-selected", String(match));
     });
 
+    const facilitationTotal = p.totalPurchasePrice * p.facilitationFeePct;
+    const totalAcquisitionCost =
+      p.totalPurchasePrice +
+      p.exactTransferDutyTotal +
+      p.legalAndPlanningDdTotal +
+      facilitationTotal;
+
+    const totalAllIn = Math.round(totalAcquisitionCost / p.households);
     const rawShare = p.totalPurchasePrice / p.households;
-    const exchange10 = rawShare * 0.1;
-    const settlement90 = rawShare * 0.9;
-    const dutyAndLegal = rawShare * p.stampDutyAndLegalPct;
-    const facilitation = rawShare * p.facilitationFeePct;
-    const totalAllIn = rawShare + dutyAndLegal + facilitation;
+    const dutyAndLegalPerHh = Math.round(
+      (p.exactTransferDutyTotal + p.legalAndPlanningDdTotal) / p.households
+    );
+    const facilitationPerHh = Math.round(facilitationTotal / p.households);
+
+    const stage1 = p.stage1Deposit;
+    const stage2 = p.stage2DdFee;
+    const stage3 = Math.round(rawShare * 0.1);
+    // Stage 4 explicitly nets out credited Stage 1 & Stage 2 deposits so Stages 1+2+3+4 === totalAllIn
+    const stage4Net = totalAllIn - stage1 - stage2 - stage3;
 
     const breakdownEl = document.getElementById("calcBreakdown");
     const summaryEl = document.getElementById("calcSummary");
@@ -75,35 +96,42 @@
         <div class="calc-line">
           <div>
             Stage 1 · Interest Confirmation Deposit
-            <small>Paid to join verified buyer pool · 100% refundable prior to opting into a property</small>
+            <small>100% refundable prior to opting into a property · Credited toward acquisition at settlement</small>
           </div>
-          <strong>${fmtAud(p.stage1Deposit)}</strong>
+          <strong>${fmtAud(stage1)}</strong>
         </div>
         <div class="calc-line">
           <div>
             Stage 2 · Property Due Diligence &amp; Option Fee
-            <small>Paid ONLY when you opt into a cycled property &amp; cohort fills (town planning, water, legal SPV)</small>
+            <small>Paid ONLY if you opt into a cycled property (town planning, water/BAL, deeds) · Credited in full</small>
           </div>
-          <strong>${fmtAud(p.stage2DdFee)}</strong>
+          <strong>${fmtAud(stage2)}</strong>
         </div>
         <div class="calc-line">
           <div>
             Stage 3 · 10% Contract Exchange Deposit
-            <small>Paid to Solicitor's Statutory Trust Account on exchange (1/${p.households} of ${fmtAud(p.totalPurchasePrice)} land price)</small>
+            <small>Paid to Solicitor's Statutory Trust Account (1/${p.households} of ${fmtAud(p.totalPurchasePrice)} raw land price)</small>
           </div>
-          <strong>${fmtAud(exchange10)}</strong>
+          <strong>${fmtAud(stage3)}</strong>
         </div>
         <div class="calc-line">
           <div>
-            Stage 4 · 90% Settlement Balance + Est. Stamp Duty, Legal &amp; 4% Facilitation
-            <small>Raw balance ${fmtAud(settlement90)} + est. duty/legal ${fmtAud(dutyAndLegal)} + facilitation ${fmtAud(facilitation)} (less credited deposits)</small>
+            Stage 4 · Net Settlement Balance (Incl. Duty, Legal &amp; 4% Fee)
+            <small>Remaining 90% land + exact 2026 est. duty/legal (${fmtAud(dutyAndLegalPerHh)}) + 4% fee (${fmtAud(facilitationPerHh)}) minus credited Stage 1 &amp; 2 (${fmtAud(stage1 + stage2)})</small>
           </div>
-          <strong>${fmtAud(settlement90 + dutyAndLegal + facilitation)}</strong>
+          <strong>${fmtAud(stage4Net)}</strong>
+        </div>
+        <div class="calc-line calc-line--total">
+          <div>
+            Total Stages 1–4 · All-In Land Acquisition Share
+            <small>Exact sum of Stages 1 + 2 + 3 + 4 per household · Zero syndicate mortgage debt</small>
+          </div>
+          <strong>${fmtAud(totalAllIn)}</strong>
         </div>
         <div class="calc-line">
           <div>
-            Stage 5 · Construction &amp; Development Capital Today
-            <small>Deferred until AI &amp; robotics drop build costs · Est. net holding ~${fmtAud(p.estAnnualHoldingNet)}/yr after agistment</small>
+            Stage 5 · Construction Capital Called Today
+            <small>${p.holdingNote}</small>
           </div>
           <strong>$0 today</strong>
         </div>
@@ -121,25 +149,40 @@
           <strong>${p.region.split("(")[0].trim()}</strong>
         </div>
         <div class="calc-summary__row">
-          <span>Residency Pathway</span>
-          <strong>Verified Pre-Purchase</strong>
+          <span>Base Holding Levy (Est.)</span>
+          <strong>${p.estAnnualHoldingBase === 0 ? "$0/yr (Agisted)" : fmtAud(p.estAnnualHoldingBase) + "/yr"}</strong>
         </div>
         <div class="calc-summary__highlight">
-          <span class="eyebrow">EST. ALL-IN LAND ACQUISITION / HOUSEHOLD</span>
+          <span class="eyebrow">ALL-IN LAND ACQUISITION / HOUSEHOLD</span>
           <strong>${fmtAud(totalAllIn)}</strong>
           <p>
-            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(p.stage1Deposit)} (fully refundable)</strong> is requested today to enter the verified property-cycling pool.
+            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(stage1)} (100% refundable)</strong> is requested to enter the verified property-cycling pool — or start with a free founder Zoom briefing.
           </p>
-          <button type="button" class="btn btn--primary btn--full" data-open-modal="deposit">
-            Confirm Interest (${fmtAud(p.stage1Deposit)} Refundable)
-          </button>
+          <div class="calc-summary__actions">
+            <button
+              type="button"
+              class="btn btn--primary btn--full"
+              data-open-modal="deposit"
+              data-source="estimator-${p.id}-deposit"
+            >
+              Join Buyer Pool (${fmtAud(stage1)} Refundable)
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline btn--full"
+              data-open-modal="briefing"
+              data-source="estimator-${p.id}-briefing"
+            >
+              Get Principles Pack &amp; Briefing First
+            </button>
+          </div>
         </div>
       `;
     }
   }
 
   /* ------------------------------------------------------------------------
-     3. Sample Cycled Property Dossiers
+     3. Three Statutory-Checked Corridor Dossiers (With Pre-Select CTAs)
      ------------------------------------------------------------------------ */
   function renderSampleDossiers() {
     const grid = document.getElementById("dossierGrid");
@@ -148,7 +191,7 @@
     grid.innerHTML = cfg.sampleDossiers
       .map(
         (d, idx) => `
-          <article class="site-card ${idx === 0 ? "site-card--active" : ""}">
+          <article class="site-card ${idx === 1 ? "site-card--active" : ""}">
             <div class="site-card__top">
               <span class="status-dot">${d.code}</span>
             </div>
@@ -160,15 +203,15 @@
                 <dd>${d.capacity}</dd>
               </div>
               <div>
-                <dt>Est. Land Share (All-In)</dt>
+                <dt>All-In Land Share</dt>
                 <dd>${d.landShareEst}</dd>
               </div>
               <div>
-                <dt>Est. 10% Exchange Deposit</dt>
+                <dt>10% Exchange Deposit</dt>
                 <dd>${d.exchangeEst}</dd>
               </div>
-              <div>
-                <dt>Legal Residency Pathway</dt>
+              <div class="site-specs__full">
+                <dt>Verified Statutory Residency Pathway</dt>
                 <dd>${d.pathway}</dd>
               </div>
               <div class="site-specs__full">
@@ -180,6 +223,17 @@
                 <dd>${d.devPlan}</dd>
               </div>
             </dl>
+            <div class="site-card__footer">
+              <button
+                type="button"
+                class="btn btn--ghost-light btn--sm btn--full"
+                data-open-modal="briefing"
+                data-corridor="${d.corridorValue}"
+                data-source="dossier-${idx + 1}"
+              >
+                ${d.ctaLabel}
+              </button>
+            </div>
           </article>
         `
       )
@@ -187,19 +241,114 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Interest Confirmation Modal & Lead Capture
+     4. Mobile & Tablet Navigation Drawer
+     ------------------------------------------------------------------------ */
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+
+  function setMobileMenu(open) {
+    if (!mobileMenuBtn || !mobileNavDrawer) return;
+    mobileNavDrawer.hidden = !open;
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    mobileMenuBtn.classList.toggle("is-open", open);
+  }
+
+  if (mobileMenuBtn && mobileNavDrawer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      setMobileMenu(mobileNavDrawer.hidden);
+    });
+
+    mobileNavDrawer.addEventListener("click", (e) => {
+      if (e.target.closest("a") || e.target.closest("button")) {
+        setMobileMenu(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Compact 2-Step Interest & Briefing Modal
      ------------------------------------------------------------------------ */
   const modal = document.getElementById("applyModal");
   const formState = document.getElementById("modalFormState");
   const successState = document.getElementById("modalSuccessState");
   const form = document.getElementById("interestForm");
+  const formStep1 = document.getElementById("formStep1");
+  const formStep2 = document.getElementById("formStep2");
+  const formErrorStep1 = document.getElementById("formErrorStep1");
   const formError = document.getElementById("formError");
+  const modalEyebrow = document.getElementById("modalEyebrow");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalIntro = document.getElementById("modalIntro");
+  const stepDot1 = document.getElementById("stepDot1");
+  const stepDot2 = document.getElementById("stepDot2");
+  const submitBtn = document.getElementById("submitInterestBtn");
 
-  function openModal() {
+  function getSelectedIntent() {
+    if (!form) return "confirm_500_deposit";
+    const checked = form.querySelector('input[name="depositConfirm"]:checked');
+    return checked ? checked.value : "confirm_500_deposit";
+  }
+
+  function syncIntentCopy() {
+    const isBriefing = getSelectedIntent() === "briefing_first";
+    if (modalTitle) {
+      modalTitle.textContent = isBriefing
+        ? "Get the Principles Pack & Zoom Briefing Invite"
+        : "Join the Verified Buyer Pool ($500 Refundable)";
+    }
+    if (modalIntro) {
+      modalIntro.textContent = isBriefing
+        ? "Receive the full Scheme Principles Pack and an invite to our next live Melbourne / National Zoom Q&A — zero cost, zero obligation."
+        : "Share your corridor and budget so we cycle matched properties. Stage 1 $500 deposits are held separately and remain 100% refundable prior to opting into a property.";
+    }
+    if (submitBtn && !submitBtn.disabled) {
+      submitBtn.textContent = isBriefing
+        ? "Request Principles Pack & Briefing Invite"
+        : "Confirm Interest & Join Buyer Pool";
+    }
+  }
+
+  function setModalStep(step) {
+    currentStep = step;
+    if (formStep1) formStep1.hidden = step !== 1;
+    if (formStep2) formStep2.hidden = step !== 2;
+    if (stepDot1) stepDot1.classList.toggle("is-active", step === 1);
+    if (stepDot2) stepDot2.classList.toggle("is-active", step === 2);
+    if (modalEyebrow) {
+      modalEyebrow.textContent =
+        step === 1
+          ? "STEP 1 OF 2 · REGISTER INTEREST"
+          : "STEP 2 OF 2 · BUDGET & STRUCTURING FIT";
+    }
+    if (formErrorStep1) formErrorStep1.hidden = true;
+    if (formError) formError.hidden = true;
+    syncIntentCopy();
+  }
+
+  function openModal(mode, preselectCorridor, source) {
     if (!modal) return;
+    modalSource = source || "direct";
+
     if (formState) formState.hidden = false;
     if (successState) successState.hidden = true;
-    if (formError) formError.hidden = true;
+
+    const targetValue = mode === "briefing" ? "briefing_first" : "confirm_500_deposit";
+    if (form) {
+      const radio = form.querySelector(`input[name="depositConfirm"][value="${targetValue}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    if (preselectCorridor) {
+      const regionSelect = document.getElementById("preferredRegion");
+      if (regionSelect) {
+        const match = Array.from(regionSelect.options).find(
+          (opt) => opt.value === preselectCorridor
+        );
+        if (match) regionSelect.value = preselectCorridor;
+      }
+    }
+
+    setModalStep(1);
 
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
@@ -213,6 +362,24 @@
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+  }
+
+  function validateStep1() {
+    const fullName = String(document.getElementById("fullName")?.value || "").trim();
+    const email = String(document.getElementById("email")?.value || "").trim();
+    const location = String(document.getElementById("location")?.value || "").trim();
+
+    if (!fullName || !EMAIL_REGEX.test(email) || !location) {
+      if (formErrorStep1) {
+        formErrorStep1.textContent =
+          "Please enter your full name, a valid email address (e.g. name@domain.com.au), and your current city/state.";
+        formErrorStep1.hidden = false;
+      }
+      return false;
+    }
+
+    if (formErrorStep1) formErrorStep1.hidden = true;
+    return true;
   }
 
   function getSavedLeads() {
@@ -234,27 +401,32 @@
     e.preventDefault();
     if (!form) return;
 
+    if (!validateStep1()) {
+      setModalStep(1);
+      validateStep1();
+      return;
+    }
+
     const data = new FormData(form);
     const fullName = String(data.get("fullName") || "").trim();
     const email = String(data.get("email") || "").trim();
     const location = String(data.get("location") || "").trim();
-
-    if (!fullName || !email || !email.includes("@") || !location) {
-      if (formError) {
-        formError.textContent = "Please complete your name, a valid email address, and your current city/state.";
-        formError.hidden = false;
-      }
-      return;
-    }
+    const intent = String(data.get("depositConfirm") || "confirm_500_deposit");
+    const wantsDeposit = intent === "confirm_500_deposit";
 
     if (formError) formError.hidden = true;
 
     const record = {
-      _subject: `[${activeBrand} · Interested] ${fullName} — ${String(data.get("landBudget") || "")} (${location})`,
+      _subject: `[${activeBrand} · ${wantsDeposit ? "$500 Pool" : "Briefing"}] ${fullName} — ${String(data.get("landBudget") || "")} (${location})`,
       _replyto: email,
       timestamp: new Date().toISOString(),
       brand: activeBrand,
       angle: activeAngle,
+      modalSource,
+      utm_source: utmMeta.utm_source,
+      utm_medium: utmMeta.utm_medium,
+      utm_campaign: utmMeta.utm_campaign,
+      referrer: utmMeta.referrer,
       fullName,
       email,
       location,
@@ -262,11 +434,10 @@
       landBudget: String(data.get("landBudget") || ""),
       investorStatus: String(data.get("investorStatus") || ""),
       horizon: String(data.get("horizon") || ""),
-      depositConfirm: String(data.get("depositConfirm") || ""),
+      depositConfirm: intent,
       notes: String(data.get("notes") || "").trim()
     };
 
-    const submitBtn = document.getElementById("submitInterestBtn");
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting…";
@@ -288,7 +459,7 @@
         console.warn("Webhook submission failed; lead preserved locally:", err);
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Confirm Interest & Join Buyer Pool";
+          syncIntentCopy();
         }
         if (formError) {
           formError.textContent = `Could not submit automatically right now — please try again or email ${cfg.email} directly.`;
@@ -300,27 +471,32 @@
 
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Confirm Interest & Join Buyer Pool";
+      syncIntentCopy();
     }
 
     if (formState) formState.hidden = true;
     if (successState) successState.hidden = false;
 
+    const pill = document.getElementById("successPill");
     const heading = document.getElementById("successHeading");
     const body = document.getElementById("successBody");
     const nextBox = document.getElementById("successNextBox");
-    const wantsDeposit = record.depositConfirm === "confirm_500_deposit";
+    const firstName = fullName.split(" ")[0];
+
+    if (pill) {
+      pill.textContent = wantsDeposit ? "BUYER POOL REGISTRATION RECEIVED" : "BRIEFING INVITE QUEUED";
+    }
 
     if (heading) {
       heading.textContent = wantsDeposit
-        ? `Thank you, ${fullName.split(" ")[0]}. Your interest is confirmed.`
-        : `Thank you, ${fullName.split(" ")[0]}. Your briefing invite is queued.`;
+        ? `Thank you, ${firstName}. Your interest is logged.`
+        : `Thank you, ${firstName}. Your Principles Pack & briefing invite are queued.`;
     }
 
     if (body) {
       body.textContent = wantsDeposit
-        ? `We've recorded your target parameters (${record.preferredRegion} · ${record.landBudget}) in the ${activeBrand} buyer pool.`
-        : `We'll send the full Scheme Principles Pack and invite you to our next live Q&A briefing.`;
+        ? `We've recorded your target parameters (${record.preferredRegion} · ${record.landBudget}) for the ${activeBrand} verified buyer pool.`
+        : `We've logged your corridor preference (${record.preferredRegion}) and will email your Scheme Principles Pack and next live Melbourne / National Zoom Q&A invite to ${record.email}.`;
     }
 
     if (nextBox) {
@@ -332,43 +508,29 @@
             Place Refundable ${fmtAud(cfg.depositAmountAud)} Deposit →
           </a>
         `;
-      } else if (!cfg.webhookUrl) {
-        const mailBody = [
-          `Name: ${record.fullName}`,
-          `Email: ${record.email}`,
-          `Location: ${record.location}`,
-          `Preferred Corridor: ${record.preferredRegion}`,
-          `Target Raw Land Budget: ${record.landBudget}`,
-          `s708 / Ownership Preference: ${record.investorStatus}`,
-          `Residency Horizon: ${record.horizon}`,
-          `Stage 1 Choice: ${wantsDeposit ? "Confirm Interest ($500 Fully Refundable Deposit)" : "Attend Founder Briefing First"}`,
-          record.notes ? `Notes: ${record.notes}` : ""
-        ]
-          .filter(Boolean)
-          .join("\n");
-        const mailtoHref = `mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(record._subject)}&body=${encodeURIComponent(mailBody)}`;
+      } else if (wantsDeposit) {
         nextBox.innerHTML = `
-          <strong>Final Step — Send Your Confirmation Directly:</strong><br/>
-          Click below to open a pre-filled confirmation email to <strong>${cfg.email}</strong> so we can log your spot and send Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit instructions.<br/><br/>
-          <a href="${mailtoHref}" class="btn btn--warm btn--sm">
-            Send Confirmation Email to ${cfg.email} →
-          </a>
+          <strong>What happens next:</strong><br/>
+          1. Within 48 hours we'll email you from <strong>${cfg.email}</strong> with the full Scheme Principles Pack, an invite to our next live founder Q&amp;A, and segregated Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody verification opens.<br/>
+          2. Once ~50+ verified households form a corridor pool and legal/planning structuring completes, we begin cycling vetted Australian Property Dossiers matched to your corridor and budget.<br/>
+          3. Pass freely on any property, or request a 100% refund of any Stage 1 deposit within 5 business days prior to opting into a property.
         `;
       } else {
         nextBox.innerHTML = `
-          <strong>What happens next:</strong><br/>
-          1. Within 48 hours we'll confirm your Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit instructions (held in a separate designated refund account) and share the full Scheme Principles Pack.<br/>
-          2. Once sufficient verified members have confirmed interest, we begin cycling vetted Australian Property Dossiers &amp; Envisaged Development Plans matched to your corridor and budget.<br/>
-          3. Pass freely on any property, or request a 100% instant refund of your ${fmtAud(cfg.depositAmountAud)} at any point prior to opting into a property.
+          <strong>What happens next (zero cost, zero obligation):</strong><br/>
+          1. Within 48 hours we'll send the full <strong>Scheme Principles Pack</strong> and the calendar invite for our next live Melbourne / National Zoom Q&amp;A from <strong>${cfg.email}</strong>.<br/>
+          2. Bring any tough questions on Australian legal structuring, NSW/QLD residency pathways, or raw-land financing.<br/>
+          3. Only consider placing a 100% refundable ${fmtAud(cfg.depositAmountAud)} deposit later if the principles and numbers make complete sense to you.
         `;
       }
     }
 
     form.reset();
+    setModalStep(1);
   }
 
   /* ------------------------------------------------------------------------
-     5. Founder Mode Controls (?founder=1)
+     6. Founder Mode Controls (?founder=1)
      ------------------------------------------------------------------------ */
   function updateFounderLeadCount() {
     const el = document.getElementById("leadCount");
@@ -378,7 +540,7 @@
   function exportLeadsCsv() {
     const leads = getSavedLeads();
     if (!leads.length) {
-      alert("No local test submissions captured yet. Submit the Confirm Interest form to test lead capture.");
+      alert("No local test submissions captured yet. Submit the registration form to test lead capture.");
       return;
     }
     const headers = Object.keys(leads[0]);
@@ -400,18 +562,10 @@
   function initFounderMode() {
     if (params.get("founder") !== "1") return;
     const bar = document.getElementById("founderBar");
-    const brandSel = document.getElementById("founderBrandSelect");
     const angleSel = document.getElementById("founderAngleSelect");
     const exportBtn = document.getElementById("exportLeadsBtn");
 
     if (bar) bar.hidden = false;
-
-    if (brandSel) {
-      brandSel.innerHTML = cfg.brandOptions
-        .map((b) => `<option value="${b}" ${b === activeBrand ? "selected" : ""}>${b}</option>`)
-        .join("");
-      brandSel.addEventListener("change", () => applyBrand(brandSel.value));
-    }
 
     if (angleSel) {
       angleSel.value = activeAngle;
@@ -426,12 +580,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Global Events & Boot
+     7. Global Events & Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("click", (e) => {
     const modalTrigger = e.target.closest("[data-open-modal]");
     if (modalTrigger) {
-      openModal();
+      const mode = modalTrigger.getAttribute("data-open-modal") || "deposit";
+      const corridor = modalTrigger.getAttribute("data-corridor") || "";
+      const source = modalTrigger.getAttribute("data-source") || "direct";
+      openModal(mode, corridor, source);
       return;
     }
 
@@ -447,18 +604,44 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal && !modal.hidden) {
-      closeModal();
+    if (e.key === "Escape") {
+      if (modal && !modal.hidden) closeModal();
+      if (mobileNavDrawer && !mobileNavDrawer.hidden) setMobileMenu(false);
     }
   });
+
+  const nextStepBtn = document.getElementById("nextStepBtn");
+  if (nextStepBtn) {
+    nextStepBtn.addEventListener("click", () => {
+      if (validateStep1()) {
+        setModalStep(2);
+        const budgetSelect = document.getElementById("landBudget");
+        if (budgetSelect) setTimeout(() => budgetSelect.focus(), 50);
+      }
+    });
+  }
+
+  const prevStepBtn = document.getElementById("prevStepBtn");
+  if (prevStepBtn) {
+    prevStepBtn.addEventListener("click", () => {
+      setModalStep(1);
+    });
+  }
+
+  if (form) {
+    form.addEventListener("change", (e) => {
+      if (e.target && e.target.name === "depositConfirm") {
+        syncIntentCopy();
+      }
+    });
+    form.addEventListener("submit", handleFormSubmit);
+  }
 
   const closeBtn = document.getElementById("closeModalBtn");
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
   const doneBtn = document.getElementById("doneModalBtn");
   if (doneBtn) doneBtn.addEventListener("click", closeModal);
-
-  if (form) form.addEventListener("submit", handleFormSubmit);
 
   applyBrand(activeBrand);
   applyAngle(activeAngle);

@@ -1,33 +1,21 @@
 /**
- * Centralized Brand, Upfront Payment Schedule & Property Cycling Configuration
+ * Centralized Brand, Audited 2026 Upfront Payment Schedule & 3-Corridor Dossier Configuration
  *
- * Change `activeBrand` to swap the working brand name across the entire site in one line.
- * Wire `webhookUrl` (Formspree / Make / Supabase) and `stripeDepositUrl` when going live.
+ * All estimator figures are synchronized with financials/AL-Resilient-Land-Financial-Model-v2.xlsx
+ * (exact 2026 NSW & QLD non-residential transfer duty brackets and statutory residency pathways).
  */
 window.BRAND_CONFIG = {
   activeBrand: "Headwater Reserve",
   descriptor: "Collective Rural Land Acquisition",
-  // Branded Headwater Reserve address (Cloudflare Email Routing -> garethhorry@palinome.com -> Headwater Reserve folder)
   email: "interested@headwaterreserve.com",
-  coordinates: "AUSTRALIA · SOUTHERN NSW & REGIONAL QLD CORRIDORS",
+  coordinates: "AUSTRALIA · SOUTH COAST NSW, SOUTHERN NSW & REGIONAL QLD",
   depositAmountAud: 500,
 
-  // Live Formspree endpoint ("Headwater Reserve - Interested" -> garethhorry@palinome.com -> Headwater Reserve folder)
+  // Live Formspree endpoint ("Headwater Reserve - Interested" -> garethhorry@palinome.com -> Headwater Reserve label)
   webhookUrl: "https://formspree.io/f/xvkrqaqb",
-  stripeDepositUrl: "",  // Optional: Stripe Payment Link for $500 fully refundable interest deposit
+  stripeDepositUrl: "",
 
-  // Shortlisted Australian brand candidates for live preview (?founder=1)
-  brandOptions: [
-    "Headwater Reserve",
-    "Fallowline",
-    "Outstation Collective",
-    "Creekline Reserve",
-    "Highground Reserve",
-    "Cairnfield",
-    "Great Divide Collective"
-  ],
-
-  // Both angles express the exact same unmixed model — testing lead-in framing only
+  // Headline framing variants for outreach testing (?angle=thesis or ?angle=residency)
   angles: {
     thesis: {
       id: "thesis",
@@ -35,91 +23,115 @@ window.BRAND_CONFIG = {
       eyebrow: "COLLECTIVE LAND ACQUISITION · AUSTRALIA",
       headline: "Buy the scarce land together now. Wait for AI and robotics to build it.",
       subheadline:
-        "A collective rural land acquisition scheme for Australians who want real ownership and a lawful right to live on productive country — without burning $1M+ on peak 2026 construction costs. Confirm interest with a $500 fully refundable deposit, review cycled properties and envisaged development plans, and commit only when the right property is ready to purchase.",
-      primaryCta: "Confirm Interest ($500 Refundable)",
-      secondaryCta: "View Upfront Payment Schedule"
+        "A collective rural land acquisition scheme for Australians who want real ownership and a verified lawful right to live on productive country — without locking $1.5M+ into peak 2026 construction costs. Review the transparent upfront payment schedule, join a live founder briefing or register interest, and commit only when a vetted property matches your criteria.",
+      primaryCta: "Join Buyer Pool ($500 Refundable)",
+      secondaryCta: "Get Principles Pack & Zoom Briefing"
     },
     residency: {
       id: "residency",
       label: "Angle B · Legal Right to Reside on Real Land",
-      eyebrow: "ENFORCEABLE LAND OWNERSHIP · SOUTHERN NSW & QLD",
+      eyebrow: "ENFORCEABLE LAND OWNERSHIP · NSW & QLD CORRIDORS",
       headline: "Real land ownership and a legal right to live on it — without buying a farm alone.",
       subheadline:
-        "Rental retreats and access-only clubs give you zero legal right to reside. Confirm serious interest with a $500 fully refundable deposit, review vetted Australian properties tailored to cohort size, execute purchases collectively when enough members confirm, and hold development until AI and robotics collapse build costs.",
-      primaryCta: "Confirm Interest ($500 Refundable)",
-      secondaryCta: "See How Property Cycling Works"
+        "Rental retreats and access-only clubs give you zero title and zero legal right to reside. Pool 10–24 confirmed households to acquire scarce, water-secure Australian land with a town-planner-verified residency pathway, hold it debt-free via commercial grazing agistment, and defer building until AI and robotics collapse construction costs.",
+      primaryCta: "Join Buyer Pool ($500 Refundable)",
+      secondaryCta: "Get Principles Pack & Zoom Briefing"
     }
   },
 
-  // Illustrative Property Size Profiles for the Interactive Upfront Payment Estimator
+  // Audited 2026 Property Size Profiles for the Interactive Upfront Payment Estimator
+  // Stage 1 + Stage 2 + Stage 3 + Stage 4 reconcile exactly to totalAllInPerHousehold.
   propertyProfiles: {
     compact: {
       id: "compact",
-      label: "Compact Parcel · 10 Households",
-      region: "Southern NSW (Upper Murray / Holbrook / Tumut)",
-      hectares: "60 – 100 ha",
+      label: "Compact Holding · 10 Households",
+      region: "South Coast or Southern NSW",
+      hectares: "80 – 100 ha",
       households: 10,
       totalPurchasePrice: 1200000,
-      stampDutyAndLegalPct: 0.055,
+      exactTransferDutyTotal: 48188,
+      legalAndPlanningDdTotal: 22000,
       facilitationFeePct: 0.04,
       stage1Deposit: 500,
       stage2DdFee: 3500,
-      estAnnualHoldingNet: 1400,
-      residencyPathway: "Contiguous Multi-Lot Entitlements or Approved Rural Cluster"
+      estAnnualHoldingBase: 1120,
+      holdingNote: "Base est. ~$1,120/yr under NSW s10AA Primary Production exemption (commercial agistment)",
+      residencyPathway: "South Coast NSW Schedule 5 RLSC or Verified Multi-Lot Freehold Titles"
     },
     midscale: {
       id: "midscale",
       label: "Mid-Scale Holding · 16 Households",
-      region: "Southern NSW / Southern Tablelands",
+      region: "Southern NSW (Upper Murray / Tablelands)",
       hectares: "150 – 220 ha",
       households: 16,
       totalPurchasePrice: 2150000,
-      stampDutyAndLegalPct: 0.055,
+      exactTransferDutyTotal: 99538,
+      legalAndPlanningDdTotal: 26000,
       facilitationFeePct: 0.04,
       stage1Deposit: 500,
       stage2DdFee: 3500,
-      estAnnualHoldingNet: 1250,
-      residencyPathway: "Community Title Subdivision Pathway (Freehold Lots + Shared Grazing)"
+      estAnnualHoldingBase: 206,
+      holdingNote: "Base est. ~$206/yr under NSW s10AA exemption (~$2,558/yr in $0-agistment drought stress case)",
+      residencyPathway: "Verified Pre-Existing Multi-Lot Freehold Titles (Torrens) or South Coast Schedule 5 RLSC"
     },
     broadacre: {
       id: "broadacre",
       label: "Broadacre Estate · 24 Households",
-      region: "Regional QLD (South Burnett / Gympie Hinterland)",
-      hectares: "280 – 450 ha",
+      region: "Regional QLD (Gympie / South Burnett)",
+      hectares: "280 – 380 ha",
       households: 24,
       totalPurchasePrice: 3400000,
-      stampDutyAndLegalPct: 0.055,
+      exactTransferDutyTotal: 176025,
+      legalAndPlanningDdTotal: 32000,
       facilitationFeePct: 0.04,
       stage1Deposit: 500,
       stage2DdFee: 4000,
-      estAnnualHoldingNet: 1150,
-      residencyPathway: "QLD Community Title Scheme (CTS) / Rural Eco-Precinct Masterplan"
+      estAnnualHoldingBase: 0,
+      holdingNote: "Base est. $0/yr net levy (agistment offsets rates under QLD PPL exemption; drought stress disclosed per dossier)",
+      residencyPathway: "QLD Rural Residential / Multi-Lot Titles or BCCM Act Community Title Scheme (CTS)"
     }
   },
 
-  // Illustrative Cycled Property Dossiers (demonstrating property-sized capacity)
+  // Three Calibrated Benchmark Dossiers Aligned to Statutory AU Residency Pathways
   sampleDossiers: [
     {
-      code: "ILLUSTRATIVE DOSSIER · TYPE A",
-      region: "Southern NSW · Upper Murray Corridor (3.8 hrs from Melbourne)",
-      title: "180 ha Permanent-Creek Grazing & Multi-Lot Aggregation",
-      capacity: "14 Confirmed Households",
-      landShareEst: "~$145,000 / household (incl. est. duty, legal & facilitation)",
-      exchangeEst: "~$13,000 (10% exchange deposit)",
-      pathway: "Verified multi-lot freehold entitlements / Community Title pathway",
-      holdingPlan: "Agisted to neighbouring commercial beef grazier to offset rates & preserve primary production status",
-      devPlan: "14 off-grid solar/rainwater homestead envelopes (1.5 ha each) + 159 ha shared creek, orchard & rotational grazing commons — construction deferred until AI/robotics build-cost trigger"
+      code: "CORRIDOR A · SOUTH COAST NSW",
+      corridorValue: "South Coast NSW (Bega / Eurobodalla RLSC)",
+      ctaLabel: "Signal Interest: South Coast NSW →",
+      region: "Bega Valley / Eurobodalla · 850–1,050 mm rainfall · 2.5 hrs Canberra / 5.5 hrs Melbourne",
+      title: "90 ha High-Rainfall Valley Holding (Schedule 5 RLSC)",
+      capacity: "12 Confirmed Households (50% below 24-home statutory cap)",
+      landShareEst: "~$132,600 / household (incl. 2026 NSW duty, legal & 4% fee)",
+      exchangeEst: "~$12,083 (10% exchange deposit)",
+      pathway: "NSW SEPP (Primary Production) 2021 Schedule 5 RLSC — explicit statutory multi-dwelling formula on one collective title (cash/equity fit)",
+      holdingPlan: "Commercial beef/heifer agistment preserving NSW s10AA Primary Production Land Tax exemption (~$150–$400/HH/yr base)",
+      devPlan: "12 north-facing 1.0 ha off-grid homestead envelopes + 78 ha shared valley pasture & creek corridor — builds deferred until AI/robotics trigger"
     },
     {
-      code: "ILLUSTRATIVE DOSSIER · TYPE B",
-      region: "Regional Queensland · Gympie / South Burnett Hinterland",
+      code: "CORRIDOR B · SOUTHERN NSW",
+      corridorValue: "Southern NSW (3.5-5 hrs from Melbourne)",
+      ctaLabel: "Signal Interest: Southern NSW →",
+      region: "Upper Murray / Holbrook / Tumut / Yass · 3.5–4.5 hrs from Melbourne",
+      title: "180 ha Permanent-Creek Multi-Lot Freehold Aggregation",
+      capacity: "16 Confirmed Households",
+      landShareEst: "$147,596 / household (exact 2026 NSW duty, legal & 4% fee)",
+      exchangeEst: "$13,438 (10% exchange deposit)",
+      pathway: "Pre-existing contiguous Crown/DP lots with council-verified Dwelling Entitlements — individual Torrens freehold title per household (avoids NSW Clause 4.1AA trap)",
+      holdingPlan: "Commercial grazing lease preserving NSW s10AA exemption (~$206/HH/yr base; ~$2,558/yr drought stress case)",
+      devPlan: "16 individual 1.5–2.0 ha off-grid homestead envelopes + ~150 ha unified grazing & creek commons via reciprocal easement — builds deferred"
+    },
+    {
+      code: "CORRIDOR C · REGIONAL QLD",
+      corridorValue: "Regional Queensland (Subtropical)",
+      ctaLabel: "Signal Interest: Regional QLD →",
+      region: "Gympie Hinterland / South Burnett · 2–2.5 hrs Brisbane / 1–1.5 hrs Sunshine Coast",
       title: "340 ha Subtropical Valley & Perennial Catchment Holding",
-      capacity: "22 Confirmed Households",
-      landShareEst: "~$155,000 / household (incl. est. duty, legal & facilitation)",
-      exchangeEst: "~$14,000 (10% exchange deposit)",
-      pathway: "QLD Community Title Scheme (CTS) / pre-lodged rural precinct pathway",
-      holdingPlan: "Commercial cattle agistment & soil-carbon stewardship during holding period",
-      devPlan: "22 elevated off-grid subtropical residential lots + 300+ ha shared water catchment, food forest & machinery hub — construction deferred until AI/robotics build-cost trigger"
+      capacity: "24 Confirmed Households",
+      landShareEst: "$156,001 / household (exact 2026 QLD duty, legal & 4% fee)",
+      exchangeEst: "$14,167 (10% exchange deposit)",
+      pathway: "QLD Rural Residential / Multi-Lot Titles or BCCM Act 1997 Community Title Scheme (CTS) — post flood & bushfire overlay screening",
+      holdingPlan: "Subtropical cattle agistment & regenerative pasture lease preserving QLD Primary Production Land Tax exemption (~$0–$350/HH/yr base)",
+      devPlan: "24 elevated ridge-line off-grid homestead lots + 270+ ha shared catchment, subtropical food forest & workshop hub — builds deferred"
     }
   ]
 };
