@@ -57,24 +57,26 @@
       <ul>
         <li>A unique <strong>Deposit Receipt ID</strong> (e.g., <code>HR-DEP-2027-0001</code>) emailed immediately upon receipt;</li>
         <li>Your registered name, email address, preferred corridor, exact timestamp, and payment processor transaction ID;</li>
+        <li>Exact gross deposit (<code>$500.00 AUD</code>), exact third-party payment gateway fee charged at cost (if any), and exact net refundable balance;</li>
         <li>A live status tracked strictly through one lifecycle: <code>HELD</code> → <code>REFUNDED</code> (or <code>CREDITED_TO_STAGE_2</code> if you later opt into a property).</li>
       </ul>
       <p>All Stage 1 Deposits are held strictly in a separate designated refund account and are <strong>never</strong> commingled with startup operating expenses, marketing, or overhead. Stage 1 Deposits do not earn interest.</p>
 
-      <h2>3. Unconditional, Immediate &amp; Single-Use Automated 100% Refund Guarantee</h2>
+      <h2>3. Unconditional, Immediate &amp; Single-Use Automated Refund Guarantee</h2>
       <div class="guarantee-box">
-        <strong>100% Fully &amp; Immediately Refundable · Zero Fees Deducted:</strong> You may request a full $500 AUD refund at any time prior to executing a Property-Specific Stage 2 Due Diligence &amp; Option Agreement.
+        <strong>Immediately Refundable · Zero Headwater Admin Fees (Less Third-Party Gateway Fees Only):</strong> You may request a refund of your $500 AUD deposit at any time prior to executing a Property-Specific Stage 2 Due Diligence &amp; Option Agreement. Headwater Reserve charges <strong>$0</strong> administrative or cancellation fees — refunds return 100% of the net deposit received, less only the non-refundable third-party payment gateway transaction fee charged at cost.
       </div>
       <p>When Stage 1 deposit intake is active, refunds operate via a verified, automated self-service workflow:</p>
       <ul>
-        <li><strong>Immediate Automated Initiation:</strong> Submit your unique Deposit Receipt ID and confirm ownership via a one-time verification code sent to your registered email address (or email <a href="mailto:interested@headwaterreserve.com" style="text-decoration:underline;">interested@headwaterreserve.com</a> from your registered email). Once verified, the full <strong>$500.00 AUD</strong> refund is initiated <strong>immediately and automatically</strong> back to your original payment method with <strong>zero administrative or processing fees deducted</strong>.</li>
-        <li><strong>Single-Refund-Only Enforcement:</strong> Every deposit record is protected by an atomic database state lock and payment-gateway idempotency key so each deposit can <strong>only ever be refunded once</strong> (preventing duplicate refunds or replay errors) and an immutable refund receipt is emailed to you automatically.</li>
+        <li><strong>Immediate Automated Initiation:</strong> Submit your unique Deposit Receipt ID and confirm ownership via a one-time verification code sent to your registered email address (or email <a href="mailto:interested@headwaterreserve.com" style="text-decoration:underline;">interested@headwaterreserve.com</a> from your registered email). Once verified, your refund is initiated <strong>immediately and automatically</strong> back to your original payment method.</li>
+        <li><strong>Third-Party Transaction Fees Disclosed at Cost:</strong> Because payment gateways do not return processing fees upon refund, the exact third-party transaction fee charged on your original payment is deducted at cost with zero Headwater markup (indicatively <code>~1.7% + $0.30</code> ≈ <code>~$8.80</code> on domestic Australian cards, capped at <code>~$3.50</code> on BECS Direct Debit, or <code>$0</code> where direct bank transfer is used; exact fee displayed before checkout).</li>
+        <li><strong>Single-Refund-Only Enforcement:</strong> Every deposit record is protected by an atomic database state lock, a live payment-gateway existing-refund check, and a deterministic payment-gateway idempotency key so each deposit can <strong>only ever be refunded once</strong> — and an immutable refund receipt showing exact gross, gateway fee, and net amount returned is emailed to you automatically.</li>
         <li><strong>Bank / Card Clearing Timing:</strong> Headwater Reserve initiates the refund immediately; final posting to your card statement or bank account depends solely on standard Australian card-network or bank clearing times (typically instant to 2–5 business days depending on your bank).</li>
-        <li><strong>Automatic Wind-Down Refund:</strong> If Headwater Reserve elects not to proceed to property cycling, 100% of all held Stage 1 Deposits are automatically refunded in full to every depositor's original payment method.</li>
+        <li><strong>Automatic Wind-Down Refund:</strong> If Headwater Reserve elects not to proceed to property cycling, all held Stage 1 Deposits are automatically refunded (less third-party gateway fees only) to every depositor's original payment method.</li>
       </ul>
 
       <h2>4. Zero Obligation on Cycled Properties</h2>
-      <p>For every cycled Property Dossier, you may freely elect to: (a) Confirm Proceed into Stage 2 under separate formal legal agreements, (b) Pass and remain in the buyer pool, or (c) Exit and receive an immediate 100% refund. If you opt into a property, your $500 deposit status moves to <code>CREDITED_TO_STAGE_2</code> and is credited in full toward your acquisition contribution.</p>
+      <p>For every cycled Property Dossier, you may freely elect to: (a) Confirm Proceed into Stage 2 under separate formal legal agreements, (b) Pass and remain in the buyer pool, or (c) Exit and trigger an immediate refund (less third-party gateway transaction fees at cost). If you opt into a property, your full $500 deposit status moves to <code>CREDITED_TO_STAGE_2</code> and is credited toward your acquisition contribution.</p>
 
       <h2>5. Statutory Trust Account &amp; Legal Prerequisites</h2>
       <p>No property purchase proceeds unless formal Australian legal structuring, licensed rural buyers' agency oversight, and rural town-planner residency pre-screening are complete. All Stage 3 (10% exchange) and Stage 4 (settlement balance) purchase funds are paid exclusively into an independent Australian <strong>Solicitor's or Conveyancer's Statutory Trust Account</strong>.</p>

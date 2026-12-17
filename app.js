@@ -98,7 +98,7 @@
         <div class="calc-line">
           <div>
             Stage 1 · Interest Confirmation Deposit
-            <small>Recorded under a unique Receipt ID · 100% fully &amp; immediately refundable prior to opting into a property</small>
+            <small>Recorded under a unique Receipt ID · Immediately refundable prior to opt-in (less gateway fee only; zero Headwater admin fees)</small>
           </div>
           <strong>${fmtAud(stage1)}</strong>
         </div>
@@ -158,7 +158,7 @@
           <span class="eyebrow">ALL-IN LAND ACQUISITION / HOUSEHOLD</span>
           <strong>${fmtAud(totalAllIn)}</strong>
           <p>
-            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(stage1)} (100% fully &amp; immediately refundable)</strong> is requested once custody opens — or start with a free founder Zoom briefing.
+            <strong>${p.residencyPathway}.</strong> Only <strong>${fmtAud(stage1)} (immediately refundable less gateway fee only)</strong> is requested once custody opens — or start with a free founder Zoom briefing.
           </p>
           <div class="calc-summary__actions">
             <button
@@ -301,7 +301,7 @@
     if (modalIntro) {
       modalIntro.textContent = isBriefing
         ? "Receive the full Scheme Principles Pack and an invite to our next live Melbourne / National Zoom Q&A — zero cost, zero obligation."
-        : "Share your corridor and budget so we cycle matched properties. No payment is taken today; Stage 1 $500 deposits are recorded under a unique Receipt ID and are 100% immediately refundable prior to property opt-in.";
+        : "Share your corridor and budget so we cycle matched properties. No payment is taken today; Stage 1 $500 deposits are recorded under a unique Receipt ID and immediately refundable prior to opt-in (less only third-party gateway fees at cost).";
     }
     if (submitBtn && !submitBtn.disabled) {
       submitBtn.textContent = isBriefing
@@ -515,14 +515,14 @@
           <strong>What happens next:</strong><br/>
           1. Within 48 hours we'll email you from <strong>${cfg.email}</strong> with the full Scheme Principles Pack, an invite to our next live founder Q&amp;A, and segregated Stage 1 ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody verification opens.<br/>
           2. Every Stage 1 deposit is logged under a unique Receipt ID in our segregated refund ledger — never spent on startup overhead.<br/>
-          3. Pass freely on any cycled property, or trigger a <strong>100% immediate, automated refund</strong> (zero fees deducted; single-use verified lock prevents duplicate refunds) at any point prior to opting into a property.
+          3. Pass freely on any cycled property, or trigger an <strong>immediate, automated refund</strong> at any point prior to opting into a property — returned less only third-party payment gateway transaction fees at cost (zero Headwater Reserve admin fees; single-use verified lock prevents duplicate refunds).
         `;
       } else {
         nextBox.innerHTML = `
           <strong>What happens next (zero cost, zero obligation):</strong><br/>
           1. Within 48 hours we'll send the full <strong>Scheme Principles Pack</strong> and the calendar invite for our next live Melbourne / National Zoom Q&amp;A from <strong>${cfg.email}</strong>.<br/>
           2. Bring any tough questions on Australian legal structuring, NSW/QLD residency pathways, or raw-land financing.<br/>
-          3. Only consider placing a 100% immediately refundable ${fmtAud(cfg.depositAmountAud)} deposit later if the principles and numbers make complete sense to you.
+          3. Only consider placing an immediately refundable ${fmtAud(cfg.depositAmountAud)} deposit (less gateway fee only if refunded) later if the principles and numbers make complete sense to you.
         `;
       }
     }
