@@ -27,7 +27,9 @@
      1. Brand & Angle Application
      ------------------------------------------------------------------------ */
   function applyBrand(name) {
-    document.title = `${name} — ${cfg.descriptor}`;
+    if (document.body.dataset.page !== "subpage") {
+      document.title = `${name} — ${cfg.descriptor}`;
+    }
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
       el.textContent = name;
     });
