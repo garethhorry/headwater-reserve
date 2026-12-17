@@ -2000,12 +2000,20 @@ p {
 }
 
 @media (max-width: 640px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+
   .brand-mark small {
     display: none;
   }
 
   .brand-mark--back small {
     display: block;
+  }
+
+  .hide-sm {
+    display: none;
   }
 
   .form-field {
