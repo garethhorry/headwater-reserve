@@ -56,7 +56,7 @@ window.BRAND_CONFIG = {
       stage2DdFee: 3500,
       estAnnualHoldingBase: 1120,
       holdingNote: "Base est. ~$1,120/yr under NSW s10AA Primary Production exemption (commercial agistment)",
-      residencyPathway: "South Coast NSW Schedule 5 RLSC or Verified Multi-Lot Freehold Titles"
+      residencyPathway: "Already-Zoned R5 / Rural Residential Cluster or Stalled DA-Approved Subdivision (Individual Torrens)"
     },
     midscale: {
       id: "midscale",
@@ -71,8 +71,8 @@ window.BRAND_CONFIG = {
       stage1Deposit: 500,
       stage2DdFee: 3500,
       estAnnualHoldingBase: 206,
-      holdingNote: "Base est. ~$206/yr under NSW s10AA exemption (~$2,558/yr in $0-agistment drought stress case)",
-      residencyPathway: "Verified Pre-Existing Multi-Lot Freehold Titles (Torrens) or South Coast Schedule 5 RLSC"
+      holdingNote: "Base est. ~$206/yr under NSW PPL exemption or $0 land tax on individual Torrens R5 lots (<$1.075M threshold)",
+      residencyPathway: "Wholesale DA-Approved Rural Subdivision, R5 + Adjoining Grazing Hybrid, or Verified Multi-Lot Torrens"
     },
     broadacre: {
       id: "broadacre",
@@ -88,7 +88,7 @@ window.BRAND_CONFIG = {
       stage2DdFee: 4000,
       estAnnualHoldingBase: 0,
       holdingNote: "Base est. $0/yr net levy (agistment offsets rates under QLD PPL exemption; drought stress disclosed per dossier)",
-      residencyPathway: "QLD Rural Residential / Multi-Lot Titles or BCCM Act Community Title Scheme (CTS)"
+      residencyPathway: "QLD Rural Residential Englobo / Already-Approved Subdivision or Community Title Scheme (CTS)"
     }
   },
 
@@ -99,39 +99,39 @@ window.BRAND_CONFIG = {
       corridorValue: "South Coast NSW (Bega / Eurobodalla RLSC)",
       ctaLabel: "Signal Interest: South Coast NSW →",
       region: "Bega Valley / Eurobodalla · 850–1,050 mm rainfall · ~2.5 hrs Canberra",
-      title: "90 ha High-Rainfall Valley Holding",
-      capacity: "12 Households (50% below legal cap)",
+      title: "90 ha Cleared Valley Holding (Subject-to-DA Option)",
+      capacity: "10–12 Households (below statutory cap)",
       landShareEst: "~$132,600 / household (all-in)",
-      exchangeEst: "~$12,083 (10% exchange)",
-      pathway: "Approved Rural Land Sharing Community pathway on one collective title (ideal for cash/equity buyers)",
+      exchangeEst: "~$12,083 (10% on DA clearance)",
+      pathway: "NSW Schedule 5 Rural Land Sharing Community — acquired strictly on a Subject-to-DA / RFS option (zero unconditional land risk)",
       holdingPlan: "Local cattle agistment (~$150–$400/HH/yr net base levy)",
-      devPlan: "12 off-grid 1 ha house envelopes + 78 ha shared valley pasture & creek — builds deferred"
+      devPlan: "Lock in approval via minimal physical commencement works, hold 78 ha grazing commons, defer house builds"
     },
     {
       code: "CORRIDOR B · SOUTHERN NSW",
       corridorValue: "Southern NSW (3.5-5 hrs from Melbourne)",
       ctaLabel: "Signal Interest: Southern NSW →",
       region: "Upper Murray / Tablelands · 3.5–4.5 hrs from Melbourne",
-      title: "180 ha Multi-Lot Freehold Aggregation",
-      capacity: "16 Households",
-      landShareEst: "$147,596 / household (all-in)",
-      exchangeEst: "$13,438 (10% exchange)",
-      pathway: "Pre-existing contiguous lots with council-verified dwelling entitlements (individual Torrens freehold title)",
-      holdingPlan: "Commercial grazing lease (~$206/HH/yr base; drought stress disclosed)",
-      devPlan: "16 individual off-grid homestead envelopes + ~150 ha shared creek & grazing commons — builds deferred"
+      title: "Pre-Approved Rural Subdivision or R5 + Grazing Hybrid",
+      capacity: "10–16 Households",
+      landShareEst: "$132k–$148k / household (all-in)",
+      exchangeEst: "~$12k–$13.4k (10% exchange)",
+      pathway: "Wholesale acquisition of an already DA-approved rural subdivision OR zoned R5 Large Lot Residential adjoining grazing (individual Torrens titles)",
+      holdingPlan: "$0 individual NSW land tax (<$1.075M threshold) + local grazing lease on shared paddock",
+      devPlan: "Individual 1–2 ha off-grid house lots + shared creek/grazing commons — approvals locked in, house builds deferred"
     },
     {
       code: "CORRIDOR C · REGIONAL QLD",
       corridorValue: "Regional Queensland (Subtropical)",
       ctaLabel: "Signal Interest: Regional QLD →",
       region: "Gympie Hinterland / South Burnett · 2–2.5 hrs Brisbane",
-      title: "340 ha Subtropical Catchment Holding",
-      capacity: "24 Households",
-      landShareEst: "$156,001 / household (all-in)",
-      exchangeEst: "$14,167 (10% exchange)",
-      pathway: "QLD Rural Residential / Multi-Lot or Community Title Scheme (post flood & bushfire screening)",
-      holdingPlan: "Subtropical cattle agistment (~$0–$350/HH/yr net base levy)",
-      devPlan: "24 elevated ridge-line off-grid lots + 270+ ha shared catchment & food forest — builds deferred"
+      title: "Rural Residential Englobo / Approved Precinct Holding",
+      capacity: "16–24 Households",
+      landShareEst: "$140k–$156k / household (all-in)",
+      exchangeEst: "~$13k–$14.2k (10% exchange)",
+      pathway: "Already-zoned QLD Rural Residential (0.3–2 ha lots, off-grid standard) or approved subdivision bought wholesale in one line",
+      holdingPlan: "Subtropical cattle agistment on common balance land (~$0–$350/HH/yr base levy)",
+      devPlan: "Elevated ridge-line off-grid house lots + shared catchment & food forest — builds deferred until AI/robotics trigger"
     }
   ]
 };
