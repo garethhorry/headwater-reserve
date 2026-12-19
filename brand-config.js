@@ -21,7 +21,7 @@ window.BRAND_CONFIG = {
       id: "thesis",
       label: "Angle A · Land Now, AI/Robotics Build Later",
       eyebrow: "COLLECTIVE LAND ACQUISITION · AUSTRALIA",
-      headline: "Buy the scarce land together now. Wait for AI and robotics to build it.",
+      headline: "Buy premium land together now. Wait for AI and robotics to build it.",
       subheadline:
         "A collective rural land acquisition scheme for Australians who want real ownership and a verified lawful right to live on productive country — without locking $1.5M+ into peak 2026 construction costs. Review the transparent upfront payment schedule, join a live founder briefing or register for the $500 fully and immediately refundable buyer pool, and commit only when a vetted property matches your criteria.",
       primaryCta: "Join Buyer Pool ($500 · Immediately Refundable)",
@@ -33,7 +33,7 @@ window.BRAND_CONFIG = {
       eyebrow: "ENFORCEABLE LAND OWNERSHIP · NSW & QLD CORRIDORS",
       headline: "Real land ownership and a legal right to live on it — without buying a farm alone.",
       subheadline:
-        "Rental retreats and access-only clubs give you zero title and zero legal right to reside. Pool 10–24 confirmed households to acquire scarce, water-secure Australian land with a town-planner-verified residency pathway, hold it debt-free via commercial grazing agistment, and defer building until AI and robotics collapse construction costs.",
+        "Rental retreats and access-only clubs give you zero title and zero legal right to reside. Pool 10–24 confirmed households to acquire premium, water-secure Australian land with a town-planner-verified residency pathway, hold it debt-free via commercial grazing agistment, and defer building until AI and robotics collapse construction costs.",
       primaryCta: "Join Buyer Pool ($500 · Immediately Refundable)",
       secondaryCta: "Get Principles Pack & Zoom Briefing"
     }
