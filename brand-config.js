@@ -23,9 +23,9 @@ window.BRAND_CONFIG = {
       eyebrow: "COLLECTIVE LAND ACQUISITION · AUSTRALIA",
       headline: "Buy premium land together now. Wait for AI and robotics to build your country getaway.",
       subheadline:
-        "A collective rural land acquisition scheme for Australians who want real ownership and a verified lawful right to live on productive country — without locking $1.5M+ into peak 2026 construction costs. Review the transparent upfront payment schedule, join a live founder briefing or register for the $500 fully and immediately refundable buyer pool, and commit only when a vetted property matches your criteria.",
-      primaryCta: "Join Buyer Pool ($500 · Immediately Refundable)",
-      secondaryCta: "Get Principles Pack & Zoom Briefing"
+        "Pool 10–24 Australian households to buy water-secure rural land debt-free with a verified lawful right to reside — then defer house construction until AI and robotics bring build costs down.",
+      primaryCta: "Join Buyer Pool ($500 Refundable)",
+      secondaryCta: "Free Principles Pack & Zoom Q&A"
     },
     residency: {
       id: "residency",
@@ -33,9 +33,9 @@ window.BRAND_CONFIG = {
       eyebrow: "ENFORCEABLE LAND OWNERSHIP · NSW & QLD CORRIDORS",
       headline: "Real land ownership and a legal right to live on it — without buying a farm alone.",
       subheadline:
-        "Rental retreats and access-only clubs give you zero title and zero legal right to reside. Pool 10–24 confirmed households to acquire premium, water-secure Australian land with a town-planner-verified residency pathway, hold it debt-free via commercial grazing agistment, and defer building until AI and robotics collapse construction costs.",
-      primaryCta: "Join Buyer Pool ($500 · Immediately Refundable)",
-      secondaryCta: "Get Principles Pack & Zoom Briefing"
+        "Weekend farm-stay clubs give you zero title and no right to live on the land. Co-buy water-secure country debt-free with a town-planner-verified residency pathway, and wait for AI and robotics to lower build costs.",
+      primaryCta: "Join Buyer Pool ($500 Refundable)",
+      secondaryCta: "Free Principles Pack & Zoom Q&A"
     }
   },
 
@@ -55,8 +55,8 @@ window.BRAND_CONFIG = {
       stage1Deposit: 500,
       stage2DdFee: 3500,
       estAnnualHoldingBase: 1120,
-      holdingNote: "Base est. ~$1,120/yr under NSW s10AA Primary Production exemption (commercial agistment)",
-      residencyPathway: "Already-Zoned R5 / Rural Residential Cluster or Stalled DA-Approved Subdivision (Individual Torrens)"
+      holdingNote: "Est. ~$1,120/yr base levy (agisted under NSW s10AA exemption)",
+      residencyPathway: "Pre-Zoned R5 / Rural Residential Cluster or Stalled DA-Approved Subdivision (Individual Torrens)"
     },
     midscale: {
       id: "midscale",
@@ -71,8 +71,8 @@ window.BRAND_CONFIG = {
       stage1Deposit: 500,
       stage2DdFee: 3500,
       estAnnualHoldingBase: 206,
-      holdingNote: "Base est. ~$206/yr under NSW PPL exemption or $0 land tax on individual Torrens R5 lots (<$1.075M threshold)",
-      residencyPathway: "Wholesale DA-Approved Rural Subdivision, R5 + Adjoining Grazing Hybrid, or Verified Multi-Lot Torrens"
+      holdingNote: "Est. ~$206/yr base levy, or $0 land tax on individual R5 Torrens lots",
+      residencyPathway: "Wholesale DA-Approved Subdivision, R5 + Adjoining Grazing Hybrid, or Verified Multi-Lot Torrens"
     },
     broadacre: {
       id: "broadacre",
@@ -87,8 +87,8 @@ window.BRAND_CONFIG = {
       stage1Deposit: 500,
       stage2DdFee: 4000,
       estAnnualHoldingBase: 0,
-      holdingNote: "Base est. $0/yr net levy (agistment offsets rates under QLD PPL exemption; drought stress disclosed per dossier)",
-      residencyPathway: "QLD Rural Residential Englobo / Already-Approved Subdivision or Community Title Scheme (CTS)"
+      holdingNote: "Est. ~$0/yr net base levy via agistment (drought stress shown per dossier)",
+      residencyPathway: "QLD Rural Residential Englobo, Approved Subdivision, or Community Title Scheme (CTS)"
     }
   },
 
@@ -100,12 +100,12 @@ window.BRAND_CONFIG = {
       ctaLabel: "Signal Interest: South Coast NSW →",
       region: "Bega Valley / Eurobodalla · 850–1,050 mm rainfall · ~2.5 hrs Canberra",
       title: "90 ha Cleared Valley Holding (Subject-to-DA Option)",
-      capacity: "10–12 Households (below statutory cap)",
+      capacity: "10–12 Households",
       landShareEst: "~$132,600 / household (all-in)",
       exchangeEst: "~$12,083 (10% on DA clearance)",
-      pathway: "NSW Schedule 5 Rural Land Sharing Community — acquired strictly on a Subject-to-DA / RFS option (zero unconditional land risk)",
-      holdingPlan: "Local cattle agistment (~$150–$400/HH/yr net base levy)",
-      devPlan: "Lock in approval via minimal physical commencement works, hold 78 ha grazing commons, defer house builds"
+      pathway: "NSW Schedule 5 Rural Land Sharing Community — strictly Subject-to-DA & RFS option",
+      holdingPlan: "Local cattle agistment (~$150–$400/HH/yr base levy)",
+      devPlan: "Minimal physical commencement locks in approval; hold 78 ha grazing commons until build trigger"
     },
     {
       code: "CORRIDOR B · SOUTHERN NSW",
@@ -116,9 +116,9 @@ window.BRAND_CONFIG = {
       capacity: "10–16 Households",
       landShareEst: "$132k–$148k / household (all-in)",
       exchangeEst: "~$12k–$13.4k (10% exchange)",
-      pathway: "Wholesale acquisition of an already DA-approved rural subdivision OR zoned R5 Large Lot Residential adjoining grazing (individual Torrens titles)",
-      holdingPlan: "$0 individual NSW land tax (<$1.075M threshold) + local grazing lease on shared paddock",
-      devPlan: "Individual 1–2 ha off-grid house lots + shared creek/grazing commons — approvals locked in, house builds deferred"
+      pathway: "Wholesale DA-approved subdivision or zoned R5 Large Lot Residential + adjoining grazing (individual Torrens)",
+      holdingPlan: "$0 NSW land tax on individual lots (<$1.075M threshold) + grazing lease on shared paddock",
+      devPlan: "Individual 1–2 ha off-grid house lots + shared creek/grazing commons; defer house builds"
     },
     {
       code: "CORRIDOR C · REGIONAL QLD",
@@ -129,9 +129,9 @@ window.BRAND_CONFIG = {
       capacity: "16–24 Households",
       landShareEst: "$140k–$156k / household (all-in)",
       exchangeEst: "~$13k–$14.2k (10% exchange)",
-      pathway: "Already-zoned QLD Rural Residential (0.3–2 ha lots, off-grid standard) or approved subdivision bought wholesale in one line",
+      pathway: "Zoned QLD Rural Residential (0.3–2 ha off-grid lots) or approved subdivision bought wholesale in one line",
       holdingPlan: "Subtropical cattle agistment on common balance land (~$0–$350/HH/yr base levy)",
-      devPlan: "Elevated ridge-line off-grid house lots + shared catchment & food forest — builds deferred until AI/robotics trigger"
+      devPlan: "Elevated ridge-line off-grid lots + shared catchment and food forest; defer house builds"
     }
   ]
 };
