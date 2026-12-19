@@ -21,7 +21,7 @@ window.BRAND_CONFIG = {
       id: "thesis",
       label: "Angle A · Land Now, AI/Robotics Build Later",
       eyebrow: "COLLECTIVE LAND ACQUISITION · AUSTRALIA",
-      headline: "Buy premium land together now. Wait for AI and robotics to build it.",
+      headline: "Buy premium land together now. Wait for AI and robotics to build your country getaway.",
       subheadline:
         "A collective rural land acquisition scheme for Australians who want real ownership and a verified lawful right to live on productive country — without locking $1.5M+ into peak 2026 construction costs. Review the transparent upfront payment schedule, join a live founder briefing or register for the $500 fully and immediately refundable buyer pool, and commit only when a vetted property matches your criteria.",
       primaryCta: "Join Buyer Pool ($500 · Immediately Refundable)",
