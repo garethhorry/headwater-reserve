@@ -7,11 +7,11 @@
 window.BRAND_CONFIG = {
   activeBrand: "Headwater Reserve",
   descriptor: "Collective Rural Land Acquisition",
-  email: "interested@headwaterreserve.com",
+  email: "support@headwaterreserve.com",
   coordinates: "AUSTRALIA · SOUTH COAST NSW, SOUTHERN NSW & REGIONAL QLD",
   depositAmountAud: 500,
 
-  // Live Formspree endpoint ("Headwater Reserve - Interested" -> garethhorry@palinome.com -> Headwater Reserve label)
+  // Live Formspree endpoint ("Headwater Reserve - Support" -> garethhorry@palinome.com -> Headwater Reserve - Support label)
   webhookUrl: "https://formspree.io/f/xvkrqaqb",
   stripeDepositUrl: "",
 
