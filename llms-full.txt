@@ -1,0 +1,60 @@
+# Headwater Reserve — Full Reference Context
+
+> Complete factual summary of Headwater Reserve (https://headwaterreserve.com/), a Melbourne-founded Australian collective rural land acquisition model built around verified lawful residency pathways, transparent upfront payments, commercial grazing holding, and deferred AI/robotics-era development.
+
+## 1. Overview & Founder
+- **Brand:** Headwater Reserve
+- **Descriptor:** Collective Rural Land Acquisition · Deferred AI-Era Development
+- **Founder:** Gareth Horry (Melbourne, Victoria, Australia; 20+ years experience as a Quantity Surveyor and Commercial & Contracts Manager on major infrastructure and engineering projects)
+- **Contact:** support@headwaterreserve.com
+- **Target Geography:** South Coast NSW, Southern NSW (Upper Murray / Tablelands), and Regional Queensland (Gympie Hinterland / South Burnett)
+- **Current Stage:** Founding Validation / Expression of Interest phase (~50-household buyer pool target ahead of Property #1 cycling). No specific property, financial product, or Managed Investment Scheme interest is offered on the website.
+
+## 2. Illustrative 2026 Build-Cost Arbitrage Benchmark (140 m² Off-Grid Homestead, 16-Household Southern NSW Model)
+- **Path 1 — Buy 20 ha Farm & Build Alone Today (2026 Peak):** $1,764,000 total ($896,000 land + 5-yr hold; $868,000 turnkey build at $6,200/m²; heavy solo mortgage).
+- **Path 2 — Buy Land Collectively, Build Immediately (2026):** $885,000 total ($147,596 all-in 1/16 land share; $737,000 build at $5,264/m²; ~$879,000 savings vs. going solo).
+- **Path 3 — Headwater Deferred Base Case (-50% Physical Build Cost Drop):** $568,000 total ($148,627 all-in land + 5-yr agisted hold; $419,760 deferred build including $55,000/household of un-deflated council DA, NCC, and BAL compliance fees; ~$316,000 savings vs. 2026 collective build).
+- **Conservative Stress Case (-30% Physical Cost Drop):** ~$713,000 illustrative all-in cost (~$172,000 below building in 2026).
+- *Note:* Illustrative cost benchmarks only, grounded in 2026 NSW transfer duty brackets and regional off-grid build quotes — not a financial return forecast or price guarantee.
+
+## 3. Audited 2026 Property Size Benchmark Profiles
+- **Compact Holding (10 Households · South Coast or Southern NSW · 80–100 ha):**
+  - Purchase price: $1,200,000 | Exact transfer duty: $48,188 | Legal & planning DD: $22,000 | Facilitation fee: 4%
+  - Stage 1: $500 | Stage 2: $3,500 | Est. annual holding base levy: ~$1,120/yr (agisted under NSW s10AA)
+  - Residency pathway: Pre-Zoned R5 / Rural Residential Cluster or Stalled DA-Approved Subdivision (Individual Torrens)
+- **Mid-Scale Holding (16 Households · Southern NSW · 150–220 ha):**
+  - Purchase price: $2,150,000 | Exact transfer duty: $99,538 | Legal & planning DD: $26,000 | Facilitation fee: 4%
+  - Stage 1: $500 | Stage 2: $3,500 | Est. annual holding base levy: ~$206/yr (or $0 land tax on individual R5 Torrens lots)
+  - Residency pathway: Wholesale DA-Approved Subdivision, R5 + Adjoining Grazing Hybrid, or Verified Multi-Lot Torrens
+- **Broadacre Estate (24 Households · Regional QLD · 280–380 ha):**
+  - Purchase price: $3,400,000 | Exact transfer duty: $176,025 | Legal & planning DD: $32,000 | Facilitation fee: 4%
+  - Stage 1: $500 | Stage 2: $4,000 | Est. annual holding base levy: ~$0/yr net via agistment (drought stress shown per dossier)
+  - Residency pathway: QLD Rural Residential Englobo, Approved Subdivision, or Community Title Scheme (CTS)
+
+## 4. Three Statutory-Verified Target Corridors
+1. **Corridor A — South Coast NSW (Bega Valley / Eurobodalla):** 850–1,050 mm rainfall, ~2.5 hrs from Canberra. Benchmark: 90 ha cleared valley holding (10–12 households, ~$132,600/household all-in, ~$12,083 10% exchange on DA clearance) via NSW Schedule 5 Rural Land Sharing Community strictly under a Subject-to-DA & RFS Bush Fire Safety Authority option. Minimal physical commencement locks approval in while 78 ha grazing commons are agisted.
+2. **Corridor B — Southern NSW (Upper Murray / Tablelands):** 3.5–4.5 hrs from Melbourne. Benchmark: Pre-approved rural subdivision or R5 + grazing hybrid (10–16 households, $132k–$148k/household all-in, ~$12k–$13.4k 10% exchange). Individual 1–2 ha off-grid Torrens lots ($0 NSW land tax below $1.075M threshold) plus shared creek/grazing commons.
+3. **Corridor C — Regional Queensland (Gympie Hinterland / South Burnett):** 2–2.5 hrs from Brisbane. Benchmark: Rural Residential englobo / approved precinct holding (16–24 households, $140k–$156k/household all-in, ~$13k–$14.2k 10% exchange). Zoned QLD Rural Residential (0.3–2 ha off-grid lots) or wholesale approved subdivision with subtropical cattle agistment on common balance land.
+
+## 5. Four Verified Lawful Residency Pathways (Zero Rezoning Gambles)
+Ordinary farmland under NSW Standard Instrument LEP Clause 4.1AA / 4.2A or Victoria's Farming Zone Clause 35.07 generally permits only one dwelling. Headwater Reserve only cycles parcels verified by an independent rural town planner under one of four pathways:
+1. Wholesale purchase of an already DA-approved or stalled rural subdivision.
+2. Already-zoned NSW `R5` Large Lot Residential or QLD Rural Residential englobo land (optionally paired with adjoining grazing land).
+3. Written council-verified multi-lot Dwelling Entitlements.
+4. NSW Schedule 5 Rural Land Sharing Communities (Bega Valley / Clarence Valley) acquired strictly under a Subject-to-DA & RFS Bush Fire Safety Authority option, locked in via minimal physical commencement works (e.g., NSW EP&A Act s4.53).
+
+## 6. Australian Legal Structuring, Custody & Governance Roadmap
+- **Gate 1 (Active):** Buyer-pool EOI validation and live Zoom Q&A briefings.
+- **Gate 2 (Next):** Written Australian legal & ASIC structuring sign-off, NSW/QLD rural town-planner buy-box confirmation, and appointment of an independent licensed rural buyers' agent partner.
+- **Transaction Tracks (Confirmed by Specialist Counsel Prior to Deal #1):**
+  - *Track 1:* Wholesale Unregistered Fixed Unit Trust under Corporations Act s601ED(2) / s761G / s708 operated via a wholesale AFSL Corporate Authorised Representative, drafted with explicit NSW LTMA s3A Fixed Trust clauses.
+  - *Track 2:* Direct pre-existing multi-lot freehold co-acquisition facilitated alongside a licensed NSW/QLD rural buyers' agent.
+- **Trust Account Custody:** All Stage 3 (10% exchange) and Stage 4 (settlement balance) purchase funds flow exclusively through an independent Australian Solicitor's or Conveyancer's Statutory Trust Account.
+- **Stage 1 $500 Refund Guarantee:** Held in a segregated refund account (never commingled with operating expenses), tracked in an append-only ledger with unique Receipt ID and single-use atomic refund lock, refundable immediately prior to Stage 2 property opt-in less third-party payment gateway transaction fees at cost ($0 Headwater Reserve admin fees).
+- **Resale & Early Build Governance:** Co-Ownership Deeds define (1) an objective annual AI/robotics modular turnkey build-cost trigger, (2) a supermajority co-owner vote option to bring staged development forward (plus individual build autonomy on Torrens multi-lot and QLD CTS titles), and (3) a Right of First Refusal (ROFR) resale pathway.
+
+## 7. Canonical URLs
+- https://headwaterreserve.com/
+- https://headwaterreserve.com/about.html
+- https://headwaterreserve.com/terms.html
+- https://headwaterreserve.com/privacy.html
