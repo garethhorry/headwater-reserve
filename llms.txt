@@ -1,0 +1,32 @@
+# Headwater Reserve
+
+> Headwater Reserve is a Melbourne-founded Australian collective rural land acquisition model that pools 10–24 households to buy water-secure rural land debt-free with a town-planner-verified lawful right to reside, holds the land productively via commercial grazing leases, and defers house construction until AI and robotics reduce turnkey build costs.
+
+## Core Thesis
+- **Land First, Build Later:** Separate acquiring finite, water-secure rural land (which cannot be replicated by software) from constructing off-grid houses at peak 2026 regional trade rates ($4,500–$6,200+/m²).
+- **Demand-First Property Cycling:** Form a corridor buyer pool first, circulate vetted Property Dossiers paired with Envisaged Development Plans and exact upfront budgets, and transact only when enough households opt into a specific parcel.
+- **Zero Rezoning Gambles:** Every cycled parcel uses one of four town-planner-verified lawful residency pathways (wholesale DA-approved subdivision, pre-zoned NSW `R5` / QLD Rural Residential englobo land, council-verified multi-lot dwelling entitlements, or NSW Schedule 5 Rural Land Sharing Communities strictly under a Subject-to-DA & RFS Bush Fire Safety Authority option).
+
+## Target Australian Corridors
+- **South Coast NSW:** Bega Valley / Eurobodalla (850–1,050 mm rainfall, ~2.5 hrs from Canberra; 10–12 households).
+- **Southern NSW:** Upper Murray / Tablelands (3.5–4.5 hrs from Melbourne; 10–16 households).
+- **Regional Queensland:** Gympie Hinterland / South Burnett (2–2.5 hrs from Brisbane; 16–24 households).
+
+## 5-Stage Transparent Upfront Payment Structure
+1. **Stage 1 — Interest Confirmation Deposit ($500 AUD flat):** Held in a segregated refund account, immediately refundable anytime prior to opting into a specific property (less third-party payment gateway fees at cost; $0 Headwater admin fees), or credited in full at settlement.
+2. **Stage 2 — Property Due Diligence & Option Fee ($3,500–$4,000 AUD):** Opt-in only on a specific cycled property; funds town planning, water/soil/BAL checks, legal deeds, and conditional option; credited in full at settlement.
+3. **Stage 3 — Contract Exchange Deposit (10% of land share):** Paid into an independent Australian Solicitor's or Conveyancer's Statutory Trust Account.
+4. **Stage 4 — Net Settlement Balance, Transfer Duty & 4% Facilitation Fee:** Remaining 90% land share, exact statutory NSW/QLD transfer duty, conveyancing, and transparent 4% facilitation fee (minus credited Stage 1 & 2 deposits), paid via solicitor statutory trust account.
+5. **Stage 5 — Agisted Holding & Deferred Build ($0 construction capital called today):** Commercial grazing lease maintains pasture and supports statutory Primary Production Land Tax exemptions (NSW s10AA / QLD s53) until the co-owners' build-cost trigger or cohort vote.
+
+## Key Pages
+- [Home & Interactive 2026 Upfront Payment Estimator](https://headwaterreserve.com/): Core thesis, build-cost arbitrage benchmark, 5-stage payment schedule, 3 target corridors, governance roadmap, and Legal & Residency FAQ.
+- [About Us & Founder Story](https://headwaterreserve.com/about.html): Background on Melbourne founder Gareth Horry (20+ years in commercial management and quantity surveying) and operating principles.
+- [Stage 1 Refundable Deposit Terms](https://headwaterreserve.com/terms.html): Custody segregation, automated single-use refund workflow, gateway fee pass-through, and governing law (Victoria, Australia).
+- [Privacy Policy](https://headwaterreserve.com/privacy.html): Australian Privacy Principles (APP) aligned data handling, cookie-less Cloudflare Web Analytics, and 7-business-day deletion guarantee.
+- [Full Reference Context](https://headwaterreserve.com/llms-full.txt): Complete audited 2026 benchmark figures, corridor dossiers, legal structuring tracks, and full FAQ text.
+
+## Compliance & Status
+- **Current Phase:** Founding Validation / Expression of Interest phase (forming ~50-household initial buyer pool). No specific property, financial product, or Managed Investment Scheme interest is offered on the website.
+- **Contact:** support@headwaterreserve.com
+- **Location:** Melbourne, Victoria, Australia

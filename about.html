@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — Headwater Reserve · Collective Rural Land Acquisition</title>
+  <title>About Us — Headwater Reserve · Collective Rural Land</title>
   <meta
     name="description"
-    content="Meet Gareth Horry, the Melbourne-based Quantity Surveyor and Commercial Manager behind Headwater Reserve — why we are building a lawful, debt-free collective rural land path for everyday Australian families ahead of the AI and robotics era."
+    content="Meet founder Gareth Horry, a Melbourne Quantity Surveyor &amp; Commercial Manager building a lawful, debt-free collective rural land path for Australian families."
+  />
+  <meta
+    name="robots"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
   />
   <link rel="canonical" href="https://headwaterreserve.com/about.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -19,9 +23,11 @@
   <meta property="og:title" content="About Us — Headwater Reserve (Melbourne, Australia)" />
   <meta
     property="og:description"
-    content="Founded in Melbourne by a 20-year commercial &amp; contracts leader and family man building a practical, lawful path for everyday Australians to own premium rural land debt-free."
+    content="Founded in Melbourne by a 20-year commercial &amp; contracts leader building a practical, lawful path for everyday Australians to own rural land debt-free."
   />
   <meta property="og:image" content="https://headwaterreserve.com/assets/hero-cabin.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Off-grid architectural homestead overlooking Australian eucalyptus hills at golden hour" />
   <meta property="og:locale" content="en_AU" />
 
   <!-- Twitter / X Preview -->
@@ -29,9 +35,69 @@
   <meta name="twitter:title" content="About Us — Headwater Reserve" />
   <meta
     name="twitter:description"
-    content="Why a Melbourne commercial manager and father started Headwater Reserve so everyday Australian families can secure real rural land and self-reliance."
+    content="Why a Melbourne Quantity Surveyor and commercial manager started Headwater Reserve so everyday Australian families can own rural land debt-free."
   />
   <meta name="twitter:image" content="https://headwaterreserve.com/assets/hero-cabin.jpg" />
+  <meta name="twitter:image:alt" content="Off-grid architectural homestead overlooking Australian eucalyptus hills at golden hour" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://headwaterreserve.com/about.html#webpage",
+        "url": "https://headwaterreserve.com/about.html",
+        "name": "About Us — Headwater Reserve",
+        "isPartOf": { "@id": "https://headwaterreserve.com/#website" },
+        "about": { "@id": "https://headwaterreserve.com/#organization" },
+        "mainEntity": { "@id": "https://headwaterreserve.com/about.html#founder" },
+        "inLanguage": "en-AU"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://headwaterreserve.com/about.html#founder",
+        "name": "Gareth Horry",
+        "jobTitle": "Founder, Quantity Surveyor & Commercial Manager",
+        "description": "Melbourne-based Commercial & Contracts Leader with 20+ years in Quantity Surveying, Commercial Management, and Procurement across Tier 1 Australian and international infrastructure programs.",
+        "image": "https://headwaterreserve.com/assets/founder-gareth.jpg",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Loughborough University"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "@id": "https://headwaterreserve.com/#organization",
+          "name": "Headwater Reserve",
+          "url": "https://headwaterreserve.com/"
+        },
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Melbourne, Victoria, Australia"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://headwaterreserve.com/about.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://headwaterreserve.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Us",
+            "item": "https://headwaterreserve.com/about.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,7 +115,7 @@
   <!-- Sticky Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="index.html" class="brand-mark" aria-label="Headwater Reserve Home">
+      <a href="/" class="brand-mark" aria-label="Headwater Reserve Home">
         <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <rect x="1" y="1" width="26" height="26" rx="2" stroke="currentColor" stroke-width="1.3" />
           <path d="M5 17.5C8.5 14 11.5 14 14 16.5C16.5 19 19.5 19 23 15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
@@ -62,12 +128,12 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="index.html#principles">The Principle</a>
-        <a href="index.html#how-it-works">How It Works</a>
-        <a href="index.html#payments">Upfront Payments</a>
-        <a href="index.html#dossiers">Corridors</a>
+        <a href="/#principles">The Principle</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#payments">Upfront Payments</a>
+        <a href="/#dossiers">Corridors</a>
         <a href="about.html" class="is-current" aria-current="page">About Us</a>
-        <a href="index.html#faq">Legal &amp; FAQ</a>
+        <a href="/#faq">Legal &amp; FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -97,13 +163,13 @@
     <!-- Mobile & Tablet Navigation Drawer -->
     <nav class="mobile-nav" id="mobileNavDrawer" hidden aria-label="Mobile navigation">
       <div class="container mobile-nav__inner">
-        <a href="index.html">Home Overview</a>
-        <a href="index.html#principles">The Principle &amp; Build Maths</a>
-        <a href="index.html#how-it-works">How It Works (2 Phases)</a>
-        <a href="index.html#payments">Upfront Payments &amp; Estimator</a>
-        <a href="index.html#dossiers">3 Target Corridors &amp; Dossiers</a>
+        <a href="/">Home Overview</a>
+        <a href="/#principles">The Principle &amp; Build Maths</a>
+        <a href="/#how-it-works">How It Works (2 Phases)</a>
+        <a href="/#payments">Upfront Payments &amp; Estimator</a>
+        <a href="/#dossiers">3 Target Corridors &amp; Dossiers</a>
         <a href="about.html" aria-current="page">About Us (Current Page)</a>
-        <a href="index.html#faq">Legal &amp; FAQ</a>
+        <a href="/#faq">Legal &amp; FAQ</a>
         <button
           type="button"
           class="btn btn--warm btn--full mobile-nav__cta"
@@ -336,7 +402,7 @@
           >
             Free Principles Pack &amp; Zoom Q&amp;A
           </button>
-          <a href="index.html#payments" class="btn btn--ghost-light btn--lg">
+          <a href="/#payments" class="btn btn--ghost-light btn--lg">
             Review Upfront Payment Schedule
           </a>
         </div>
@@ -358,7 +424,7 @@
         </p>
         <p class="footer-copy">
           &copy; 2026 <span data-brand-name>Headwater Reserve</span>. All rights reserved. ·
-          <a href="index.html">Home</a> ·
+          <a href="/">Home</a> ·
           <a href="about.html">About Us</a> ·
           <a href="terms.html">Stage 1 Refund Terms</a> ·
           <a href="privacy.html">Privacy Policy</a> ·
