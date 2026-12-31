@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSW vs QLD Rural Transfer Duty &amp; Land Tax Calculator — Headwater Reserve</title>
+  <meta
+    name="description"
+    content="Stress-test 2026 NSW vs QLD rural transfer duty, s10AA and s53 primary production agistment land-tax exemptions, and drought holding levies per household."
+  />
+  <meta
+    name="robots"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://headwaterreserve.com/land-tax-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#1D352A" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Headwater Reserve" />
+  <meta property="og:url" content="https://headwaterreserve.com/land-tax-calculator.html" />
+  <meta property="og:title" content="NSW vs QLD Rural Transfer Duty &amp; Land Tax Calculator — Headwater Reserve" />
+  <meta
+    property="og:description"
+    content="Compare 2026 NSW vs QLD transfer duty, fixed-trust vs s10AA/s53 agistment exemptions, and zero-agistment drought stress cases per household."
+  />
+  <meta property="og:image" content="https://headwaterreserve.com/assets/working-farm.jpg" />
+  <meta property="og:locale" content="en_AU" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://headwaterreserve.com/land-tax-calculator.html#webapp",
+        "name": "Headwater Reserve NSW vs QLD Rural Transfer Duty & Land Tax Calculator",
+        "url": "https://headwaterreserve.com/land-tax-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-AU",
+        "description": "Educational calculator comparing 2026 NSW vs QLD rural transfer duty brackets, NSW s10AA and QLD s53 primary production agistment land-tax exemptions, and drought holding stress tests for collective rural land buyers.",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://headwaterreserve.com/#organization",
+          "name": "Headwater Reserve",
+          "url": "https://headwaterreserve.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://headwaterreserve.com/land-tax-calculator.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://headwaterreserve.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "NSW vs QLD Duty & Land Tax Calculator",
+            "item": "https://headwaterreserve.com/land-tax-calculator.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261231" />
+
+  <!-- Privacy-First Cookie-Less Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "494bf27533f34a3badcfbc9957136fc1"}'></script>
+</head>
+<body data-page="subpage">
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark" aria-label="Headwater Reserve Home">
+        <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="2" stroke="currentColor" stroke-width="1.3" />
+          <path d="M5 17.5C8.5 14 11.5 14 14 16.5C16.5 19 19.5 19 23 15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M5 12C9 8.5 12 8.5 14 10.5C16 12.5 19 12.5 23 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+        </svg>
+        <span>
+          <strong data-brand-name>Headwater Reserve</strong>
+          <small data-brand-descriptor>Collective Rural Land Acquisition</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/#principles">The Principle</a>
+        <a href="/#payments">Upfront Payments</a>
+        <a href="land-tax-calculator.html" class="is-current" aria-current="page">Duty &amp; Land Tax</a>
+        <a href="/#dossiers">Corridors</a>
+        <a href="about.html">About Us</a>
+        <a href="/#faq">Legal &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          data-open-modal="deposit"
+          data-source="calc-header-cta"
+        >
+          Join Buyer Pool
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNavDrawer" hidden aria-label="Mobile navigation">
+      <div class="container mobile-nav__inner">
+        <a href="/">Home Overview</a>
+        <a href="/#principles">The Principle &amp; Build Maths</a>
+        <a href="/#payments">Upfront Payments &amp; Estimator</a>
+        <a href="land-tax-calculator.html" aria-current="page">NSW vs QLD Duty &amp; Land Tax (Current)</a>
+        <a href="/#dossiers">3 Target Corridors &amp; Dossiers</a>
+        <a href="about.html">About Us &amp; Founder Story</a>
+        <a href="/#faq">Legal &amp; FAQ</a>
+        <button
+          type="button"
+          class="btn btn--warm btn--full mobile-nav__cta"
+          data-open-modal="briefing"
+          data-source="calc-mobile-drawer-briefing"
+        >
+          Free Principles Pack &amp; Zoom Q&amp;A
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="about-hero">
+      <div class="container about-hero__inner">
+        <p class="eyebrow eyebrow--warm">FREE EDUCATIONAL ESTIMATOR · AUDITED 2026 BRACKETS</p>
+        <h1>NSW vs QLD Rural Transfer Duty &amp; Holding-Cost Calculator.</h1>
+        <p class="about-hero__lead">
+          Model exact 2026 NSW and Queensland transfer duty, compare primary-production agistment exemptions (NSW <code>s10AA</code> / QLD <code>s53</code>) against non-exempt land tax, and stress-test zero-agistment drought years per household before you commit a dollar.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--linen">
+      <div class="container">
+        <!-- Quick Audited Benchmark Presets -->
+        <div class="ltc-presets" role="group" aria-label="Audited 2026 Headwater Reserve presets">
+          <span class="ltc-presets__label">LOAD AUDITED 2026 BENCHMARK:</span>
+          <button type="button" class="calc-tab" data-ltc-preset="nsw_compact">
+            Compact NSW · $1.20M (10 HH)
+          </button>
+          <button type="button" class="calc-tab is-active" data-ltc-preset="nsw_mid">
+            Mid-Scale NSW · $2.15M (16 HH)
+          </button>
+          <button type="button" class="calc-tab" data-ltc-preset="qld_broadacre">
+            Broadacre QLD · $3.40M (24 HH)
+          </button>
+        </div>
+
+        <div class="ltc-grid">
+          <!-- Inputs Column -->
+          <div class="ltc-panel">
+            <p class="eyebrow">01 · PARCEL &amp; STRUCTURING INPUTS</p>
+            <h2 style="font-size:1.7rem;margin-bottom:1.25rem;">Adjust corridor parameters</h2>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ltcState">Jurisdiction</label>
+                <select id="ltcState">
+                  <option value="NSW" selected>New South Wales (NSW)</option>
+                  <option value="QLD">Queensland (QLD)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="ltcHouseholds">Co-Buying Households (10–24)</label>
+                <input id="ltcHouseholds" type="number" min="4" max="30" step="1" value="16" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ltcPrice">Total Parcel Purchase Price (AUD)</label>
+                <input id="ltcPrice" type="number" min="500000" max="8000000" step="50000" value="2150000" />
+              </div>
+              <div class="form-field">
+                <label for="ltcUnimproved">Assessed Unimproved Land Value (AUD)</label>
+                <input id="ltcUnimproved" type="number" min="300000" max="7000000" step="50000" value="1750000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ltcLegal">Legal, Town-Planning &amp; Water DD Pool (AUD)</label>
+                <input id="ltcLegal" type="number" min="10000" max="80000" step="1000" value="26000" />
+              </div>
+              <div class="form-field">
+                <label for="ltcOutgoings">Annual Rates, Insurance &amp; Fencing (AUD/yr)</label>
+                <input id="ltcOutgoings" type="number" min="4000" max="45000" step="500" value="14500" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ltcAgistment">Annual Commercial Agistment Lease (AUD/yr)</label>
+                <input id="ltcAgistment" type="number" min="0" max="40000" step="500" value="11200" />
+              </div>
+              <div class="form-field">
+                <label for="ltcStructure">Ownership &amp; Exemption Mode</label>
+                <select id="ltcStructure">
+                  <option value="agisted_exempt" selected>Commercial Agistment (NSW s10AA / QLD s53 Exempt)</option>
+                  <option value="individual_lots">Individual Torrens Lots (Below Threshold / Exempt)</option>
+                  <option value="fixed_trust_nonexempt">Fixed Trust / Co-Ownership (No Primary Prod. Exemption)</option>
+                  <option value="special_trust_warning">Unfixed NSW Special Trust (Penalty Stress Test)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ltc-toggle-row">
+              <label class="ltc-checkbox">
+                <input type="checkbox" id="ltcDrought" />
+                <span><strong>Apply Drought Stress Test:</strong> Set commercial agistment income to $0/yr to view worst-case annual holding levy per household.</span>
+              </label>
+            </div>
+
+            <p class="form-note" style="margin-top:1.1rem;">
+              <strong>Audit calibration:</strong> Exact 2026 duty brackets match Headwater Reserve's published benchmarks (NSW $1.20M = $48,188; NSW $2.15M = $99,538; QLD $3.40M = $176,025). Includes disclosed 4% facilitation fee earned only on settlement.
+            </p>
+          </div>
+
+          <!-- Outputs Column -->
+          <div class="ltc-panel ltc-panel--dark">
+            <p class="eyebrow eyebrow--warm">02 · PER-HOUSEHOLD ACQUISITION &amp; HOLDING OUTPUT</p>
+            <div class="ltc-hero-metric">
+              <span>ALL-IN ACQUISITION SHARE / HOUSEHOLD</span>
+              <strong id="ltcAllInPerHh">$147,596</strong>
+              <small id="ltcStateLabel">NSW · 16 Households · Zero Syndicate Debt</small>
+            </div>
+
+            <div class="ltc-kpis">
+              <div class="ltc-kpi">
+                <span>Total Statutory Transfer Duty</span>
+                <strong id="ltcDutyTotal">$99,538</strong>
+                <small id="ltcDutyPerHh">$6,221 / household</small>
+              </div>
+              <div class="ltc-kpi">
+                <span>Annual Land Tax (Estimated)</span>
+                <strong id="ltcLandTaxTotal">$0 / yr</strong>
+                <small id="ltcLandTaxNote">Exempt under primary production / threshold</small>
+              </div>
+              <div class="ltc-kpi">
+                <span>Est. Net Annual Holding Levy</span>
+                <strong id="ltcLevyPerHh">$206 / yr</strong>
+                <small id="ltcLevyMode">Normal agisted grazing year</small>
+              </div>
+              <div class="ltc-kpi">
+                <span>Drought Stress Levy ($0 Agistment)</span>
+                <strong id="ltcDroughtPerHh">$906 / yr</strong>
+                <small>Worst-case outgoings / household</small>
+              </div>
+            </div>
+
+            <div class="ltc-breakdown" id="ltcBreakdown"></div>
+
+            <div class="ltc-comparison" id="ltcComparison"></div>
+
+            <div class="ltc-cta-box">
+              <button
+                type="button"
+                class="btn btn--warm btn--full"
+                data-open-modal="briefing"
+                data-source="land-tax-calc-briefing"
+              >
+                Get the Free Principles Pack &amp; Next Zoom Q&amp;A Invite
+              </button>
+              <button
+                type="button"
+                class="btn btn--ghost-light btn--full"
+                data-open-modal="deposit"
+                data-source="land-tax-calc-deposit"
+              >
+                Join Verified Buyer Pool ($500 Refundable)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="arbitrage-card__footnote" style="margin-top:1.75rem;">
+          <strong>Educational Estimation Notice (Non-Financial Advice):</strong> Figures are illustrative 2026 NSW Revenue &amp; Queensland Revenue Office statutory benchmarks prepared to help prospective households understand collective land acquisition economics. This tool is <strong>not</strong> tax, legal, or financial product advice, and Headwater Reserve is currently in its Expression of Interest phase (no specific property or managed investment scheme interest is being offered). Independent Australian legal, tax, and town-planning specialists verify every transaction track prior to any Stage 3 commitment.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-brand-name>Headwater Reserve</strong>
+        <p class="footer-sub" data-brand-descriptor>Collective Rural Land Acquisition</p>
+        <p class="footer-meta">Melbourne, Victoria · Sourcing Across South Coast NSW, Southern NSW &amp; Regional QLD</p>
+      </div>
+      <div class="footer-legal">
+        <p>
+          <strong>Important Notice (Expression of Interest Phase):</strong> This website outlines the principles, illustrative 2026 cost benchmarks, and staged payment framework of a proposed collective rural land acquisition scheme currently gathering expressions of interest and completing formal Australian legal (s601ED / AFSL CAR / direct multi-lot), licensed rural buyers'-agent, and town-planning structuring. No specific property, financial product, or managed investment scheme interest is being offered for purchase on this page.
+        </p>
+        <p class="footer-copy">
+          &copy; 2026 <span data-brand-name>Headwater Reserve</span>. All rights reserved. ·
+          <a href="/">Home</a> ·
+          <a href="about.html">About Us</a> ·
+          <a href="land-tax-calculator.html">Duty &amp; Land Tax Calculator</a> ·
+          <a href="terms.html">Stage 1 Refund Terms</a> ·
+          <a href="privacy.html">Privacy Policy</a> ·
+          <a href="mailto:support@headwaterreserve.com" id="footerEmailLink">support@headwaterreserve.com</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared 2-Step Interest & Briefing Modal -->
+  <div class="modal-backdrop" id="applyModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close registration form">
+        &times;
+      </button>
+
+      <div id="modalFormState">
+        <div class="modal-step-meta">
+          <p class="eyebrow" id="modalEyebrow">STEP 1 OF 2 · REGISTER INTEREST</p>
+          <span class="modal-step-dots" aria-hidden="true">
+            <span class="step-dot is-active" id="stepDot1"></span>
+            <span class="step-dot" id="stepDot2"></span>
+          </span>
+        </div>
+        <h2 id="modalTitle">Get the Principles Pack &amp; Zoom Invite</h2>
+        <p class="modal-intro" id="modalIntro">
+          Get our full Scheme Principles Pack and an invite to the next live Zoom Q&amp;A — free, zero obligation.
+        </p>
+
+        <form id="interestForm" novalidate>
+          <div id="formStep1">
+            <fieldset class="intent-group intent-group--compact">
+              <legend>How would you like to start? *</legend>
+              <div class="intent-grid">
+                <label class="intent-card">
+                  <input type="radio" name="depositConfirm" value="briefing_first" checked />
+                  <span>
+                    <strong>Principles Pack &amp; Zoom Briefing First</strong>
+                    <small>Free · Full pack + invite to our next live Q&amp;A.</small>
+                  </span>
+                </label>
+                <label class="intent-card">
+                  <input type="radio" name="depositConfirm" value="confirm_500_deposit" />
+                  <span>
+                    <strong>Verified Buyer Pool ($500 Refundable)</strong>
+                    <small>Priority corridor queuing · Pass freely or exit anytime before opt-in.</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fullName">Full Name *</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Alex Mercer" autocomplete="name" />
+              </div>
+              <div class="form-field">
+                <label for="email">Email Address *</label>
+                <input id="email" name="email" type="email" required placeholder="alex@domain.com.au" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="location">Current City &amp; State *</label>
+                <input id="location" name="location" type="text" required placeholder="e.g. Melbourne, VIC" />
+              </div>
+              <div class="form-field">
+                <label for="preferredRegion">Preferred Corridor *</label>
+                <select id="preferredRegion" name="preferredRegion">
+                  <option value="Southern NSW (3.5-5 hrs from Melbourne)" selected>Southern NSW (Upper Murray / Tablelands)</option>
+                  <option value="South Coast NSW (Bega / Eurobodalla RLSC)">South Coast NSW (Bega / Eurobodalla RLSC)</option>
+                  <option value="Regional Queensland (Subtropical)">Regional QLD (Gympie / South Burnett)</option>
+                  <option value="Open to Best Land &amp; Residency Pathway">Open to Best NSW or QLD Corridor</option>
+                  <option value="Victoria / Tasmania Only">Victoria / Tasmania Only</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="form-note">
+              <strong>No payment is charged today.</strong> When custody opens, Stage 1 $500 deposits sit in a separate refund account and are immediately refundable prior to opt-in (less payment gateway fees at cost; $0 Headwater admin fees).
+            </p>
+
+            <p class="form-error" id="formErrorStep1" hidden></p>
+
+            <button type="button" class="btn btn--primary btn--full" id="nextStepBtn">
+              Continue (Step 2 of 2: Budget &amp; Horizon) →
+            </button>
+          </div>
+
+          <div id="formStep2" hidden>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="landBudget">Raw Land Share Budget *</label>
+                <select id="landBudget" name="landBudget">
+                  <option value="$75k - $115k">$75k – $115k</option>
+                  <option value="$115k - $175k" selected>$115k – $175k (Core Target)</option>
+                  <option value="$175k - $250k">$175k – $250k</option>
+                  <option value="$250k+">$250k+</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="investorStatus">Ownership &amp; Buyer Profile</label>
+                <select id="investorStatus" name="investorStatus">
+                  <option value="Unsure / Retail">Everyday Retail Buyer / Unsure</option>
+                  <option value="Likely s708 ($2.5M net assets or $250k income x2 yrs)">Wholesale s708 ($2.5M assets or $250k ×2 yrs)</option>
+                  <option value="Prefer Individual Freehold / Community Title Lot">Prefer Direct Individual Freehold Title</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="horizon">Expected Residency / Build Horizon</label>
+              <select id="horizon" name="horizon">
+                <option value="Wait for AI/robotics cost drop (3-7+ yrs)" selected>Happy to wait for AI &amp; robotics build-cost drop (3–7+ yrs)</option>
+                <option value="Medium-term transition (2-4 yrs)">Potential transition within 2–4 years if needed</option>
+                <option value="Long-term family land hedge (7-15+ yrs)">Long-term generational land hedge (7–15+ yrs)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="notes">Non-negotiables or questions for the briefing? (Optional)</label>
+              <textarea id="notes" name="notes" rows="2" placeholder="e.g. NSW vs QLD land tax, creek water, fixed trust wording, drive time..."></textarea>
+            </div>
+
+            <p class="form-error" id="formError" hidden></p>
+
+            <div class="modal-step2-actions">
+              <button type="button" class="btn btn--outline" id="prevStepBtn">← Back</button>
+              <button type="submit" class="btn btn--primary" id="submitInterestBtn">
+                Request Principles Pack &amp; Briefing Invite
+              </button>
+            </div>
+          </div>
+
+          <p class="form-footnote">
+            Strictly confidential · Covered by our <a href="terms.html" target="_blank" rel="noopener" style="text-decoration:underline;">Stage 1 Refund Terms</a> &amp; <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">Privacy Policy</a>.
+          </p>
+        </form>
+      </div>
+
+      <div id="modalSuccessState" class="modal-success" hidden>
+        <span class="pill-tag" id="successPill">BRIEFING INVITE QUEUED</span>
+        <h2 id="successHeading">Thank you — your invite is queued.</h2>
+        <p id="successBody"></p>
+        <div class="success-next-box" id="successNextBox"></div>
+        <button type="button" class="btn btn--primary" id="doneModalBtn">Return to Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="brand-config.js?v=20261231"></script>
+  <script src="app.js?v=20261231"></script>
+  <script>
+    (function () {
+      "use strict";
+      const fmt = (n) => "$" + Math.round(n).toLocaleString("en-AU");
+
+      function calcNswDuty(price) {
+        const p = Math.max(0, Number(price) || 0);
+        if (p <= 17000) return Math.round(p * 0.0125);
+        if (p <= 37000) return Math.round(212 + (p - 17000) * 0.015);
+        if (p <= 99000) return Math.round(512 + (p - 37000) * 0.0175);
+        if (p <= 372000) return Math.round(1597 + (p - 99000) * 0.035);
+        if (p <= 1290000) return Math.round(10838 + (p - 370000) * 0.045);
+        return Math.round(52238 + (p - 1290000) * 0.055);
+      }
+
+      function calcQldDuty(price) {
+        const p = Math.max(0, Number(price) || 0);
+        if (p <= 5000) return 0;
+        if (p <= 75000) return Math.round((p - 5000) * 0.015);
+        if (p <= 540000) return Math.round(1050 + (p - 75000) * 0.035);
+        if (p <= 1000000) return Math.round(17325 + (p - 540000) * 0.045);
+        return Math.round(38025 + (p - 1000000) * 0.0575);
+      }
+
+      function calcLandTax(state, unimproved, structure) {
+        const v = Math.max(0, Number(unimproved) || 0);
+        if (structure === "agisted_exempt") {
+          return {
+            amount: 0,
+            note: state === "NSW"
+              ? "Exempt under NSW LTMA s10AA (commercial primary production)"
+              : "Exempt under QLD Land Tax Act s53 (primary production)"
+          };
+        }
+        if (structure === "individual_lots") {
+          return {
+            amount: 0,
+            note: state === "NSW"
+              ? "Individual Torrens lots below $1.075M general threshold"
+              : "Individual lots below $600k QLD individual threshold"
+          };
+        }
+        if (state === "NSW") {
+          if (structure === "special_trust_warning") {
+            return {
+              amount: Math.round(v * 0.016),
+              note: "NSW Special Trust penalty (1.6% from $0 — why we require s3A Fixed Trust)"
+            };
+          }
+          if (v <= 1075000) {
+            return { amount: 0, note: "Below NSW $1.075M general land-tax threshold" };
+          }
+          if (v <= 6571000) {
+            return {
+              amount: Math.round(100 + (v - 1075000) * 0.016),
+              note: "NSW general rate ($100 + 1.6% above $1.075M)"
+            };
+          }
+          return {
+            amount: Math.round(88036 + (v - 6571000) * 0.02),
+            note: "NSW premium rate ($88,036 + 2.0% above $6.571M)"
+          };
+        }
+        if (v < 350000) {
+          return { amount: 0, note: "Below QLD $350k trust/company threshold" };
+        }
+        if (v < 2250000) {
+          return {
+            amount: Math.round(1450 + (v - 350000) * 0.017),
+            note: "QLD trustee/company rate ($1,450 + 1.7% above $350k)"
+          };
+        }
+        if (v < 5000000) {
+          return {
+            amount: Math.round(33750 + (v - 2250000) * 0.015),
+            note: "QLD trustee/company rate ($33,750 + 1.5% above $2.25M)"
+          };
+        }
+        return {
+          amount: Math.round(75000 + (v - 5000000) * 0.0225),
+          note: "QLD trustee/company rate ($75,000 + 2.25% above $5.0M)"
+        };
+      }
+
+      const PRESETS = {
+        nsw_compact: { state: "NSW", households: 10, price: 1200000, unimproved: 980000, legal: 22000, outgoings: 16200, agistment: 5000, structure: "agisted_exempt" },
+        nsw_mid: { state: "NSW", households: 16, price: 2150000, unimproved: 1750000, legal: 26000, outgoings: 14500, agistment: 11200, structure: "agisted_exempt" },
+        qld_broadacre: { state: "QLD", households: 24, price: 3400000, unimproved: 2700000, legal: 32000, outgoings: 18000, agistment: 18000, structure: "agisted_exempt" }
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function compute() {
+        const state = el("ltcState").value;
+        const hh = Math.max(4, Math.min(30, Number(el("ltcHouseholds").value) || 16));
+        const price = Math.max(250000, Number(el("ltcPrice").value) || 2150000);
+        const unimproved = Math.max(100000, Number(el("ltcUnimproved").value) || 1750000);
+        const legal = Math.max(0, Number(el("ltcLegal").value) || 26000);
+        const outgoings = Math.max(0, Number(el("ltcOutgoings").value) || 14500);
+        const baseAgistment = Math.max(0, Number(el("ltcAgistment").value) || 0);
+        const structure = el("ltcStructure").value;
+        const drought = el("ltcDrought").checked;
+
+        const duty = state === "NSW" ? calcNswDuty(price) : calcQldDuty(price);
+        const otherState = state === "NSW" ? "QLD" : "NSW";
+        const otherDuty = otherState === "NSW" ? calcNswDuty(price) : calcQldDuty(price);
+        const facilitation = Math.round(price * 0.04);
+        const totalAcquisition = price + duty + legal + facilitation;
+        const allInPerHh = Math.round(totalAcquisition / hh);
+
+        const tax = calcLandTax(state, unimproved, structure);
+        const effectiveAgistment = drought ? 0 : baseAgistment;
+        const netHolding = Math.max(0, outgoings + tax.amount - effectiveAgistment);
+        const netPerHh = Math.round(netHolding / hh);
+        const droughtPerHh = Math.round((outgoings + tax.amount) / hh);
+
+        el("ltcAllInPerHh").textContent = fmt(allInPerHh);
+        el("ltcStateLabel").textContent = `${state} · ${hh} Households · Zero Syndicate Debt`;
+        el("ltcDutyTotal").textContent = fmt(duty);
+        el("ltcDutyPerHh").textContent = `${fmt(duty / hh)} / household`;
+        el("ltcLandTaxTotal").textContent = `${fmt(tax.amount)} / yr`;
+        el("ltcLandTaxNote").textContent = tax.note;
+        el("ltcLevyPerHh").textContent = `${fmt(netPerHh)} / yr`;
+        el("ltcLevyMode").textContent = drought ? "Drought stress active ($0 agistment)" : `After ${fmt(baseAgistment)}/yr agistment offset`;
+        el("ltcDroughtPerHh").textContent = `${fmt(droughtPerHh)} / yr`;
+
+        el("ltcBreakdown").innerHTML = `
+          <div class="ltc-row"><span>Raw Land Share (1/${hh} of ${fmt(price)})</span><strong>${fmt(price / hh)}</strong></div>
+          <div class="ltc-row"><span>Statutory ${state} Transfer Duty Share</span><strong>${fmt(duty / hh)}</strong></div>
+          <div class="ltc-row"><span>Legal, Town-Planning &amp; Water DD Share</span><strong>${fmt(legal / hh)}</strong></div>
+          <div class="ltc-row"><span>Disclosed 4% Facilitation Fee (Settlement Only)</span><strong>${fmt(facilitation / hh)}</strong></div>
+          <div class="ltc-row ltc-row--total"><span>Total All-In Acquisition / Household</span><strong>${fmt(allInPerHh)}</strong></div>
+        `;
+
+        const diff = otherDuty - duty;
+        const compMsg = diff > 0
+          ? `${state} saves ${fmt(diff)} total (${fmt(diff / hh)}/household) in statutory transfer duty vs ${otherState} at ${fmt(price)}.`
+          : `${otherState} would be ${fmt(Math.abs(diff))} lower in transfer duty (${fmt(Math.abs(diff) / hh)}/household) at ${fmt(price)}.`;
+
+        el("ltcComparison").innerHTML = `<strong>Cross-Border Duty Delta (${state} vs ${otherState}):</strong> ${compMsg}`;
+      }
+
+      document.querySelectorAll("[data-ltc-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.getAttribute("data-ltc-preset")];
+          if (!p) return;
+          document.querySelectorAll("[data-ltc-preset]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          el("ltcState").value = p.state;
+          el("ltcHouseholds").value = p.households;
+          el("ltcPrice").value = p.price;
+          el("ltcUnimproved").value = p.unimproved;
+          el("ltcLegal").value = p.legal;
+          el("ltcOutgoings").value = p.outgoings;
+          el("ltcAgistment").value = p.agistment;
+          el("ltcStructure").value = p.structure;
+          el("ltcDrought").checked = false;
+          compute();
+        });
+      });
+
+      ["ltcState", "ltcHouseholds", "ltcPrice", "ltcUnimproved", "ltcLegal", "ltcOutgoings", "ltcAgistment", "ltcStructure", "ltcDrought"].forEach((id) => {
+        el(id).addEventListener("input", compute);
+        el(id).addEventListener("change", compute);
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>
