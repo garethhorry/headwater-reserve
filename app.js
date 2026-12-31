@@ -502,6 +502,26 @@
     }
 
     if (nextBox) {
+      const corridorParam = encodeURIComponent(record.preferredRegion || "Corridor #1");
+      const questionMailto = `mailto:${cfg.email}?subject=${encodeURIComponent(
+        `Zoom Q&A Question (${record.preferredRegion || "Headwater Reserve"})`
+      )}&body=${encodeURIComponent(
+        `Hi Gareth,\n\nI just registered (${wantsDeposit ? "Buyer Pool" : "Principles Pack & Zoom Q&A"}) for ${record.preferredRegion}. My #1 question for the next live Zoom Q&A is:\n\n`
+      )}`;
+      const bridgeButtons = `
+        <div class="success-bridge-actions">
+          <a href="land-tax-calculator.html" class="btn btn--primary btn--sm">
+            Stress-Test NSW vs QLD Duty &amp; Land Tax →
+          </a>
+          <a href="about.html#founder-story" class="btn btn--outline btn--sm">
+            Read Gareth's 2-Min Origin Story
+          </a>
+          <a href="${questionMailto}" class="btn btn--outline btn--sm">
+            Pre-Submit a Zoom Q&amp;A Question
+          </a>
+        </div>
+      `;
+
       if (wantsDeposit && cfg.stripeDepositUrl) {
         nextBox.innerHTML = `
           <strong>Complete Your Refundable ${fmtAud(cfg.depositAmountAud)} Deposit:</strong><br/>
@@ -509,22 +529,26 @@
           <a href="${cfg.stripeDepositUrl}" target="_blank" rel="noopener" class="btn btn--warm btn--sm">
             Place Refundable ${fmtAud(cfg.depositAmountAud)} Deposit →
           </a>
+          ${bridgeButtons}
         `;
       } else if (wantsDeposit) {
         nextBox.innerHTML = `
-          <strong>What happens next:</strong><br/>
-          1. Within 48 hours we'll email you from <strong>${cfg.email}</strong> with the Scheme Principles Pack, next Zoom Q&amp;A invite, and Stage 1 ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody opens.<br/>
-          2. Each deposit gets a unique Receipt ID in our separate refund account — never spent on startup overhead.<br/>
-          3. Pass on any property or trigger an <strong>immediate single-use automated refund</strong> before opt-in (less payment gateway fees at cost; $0 Headwater admin fees).
+          <strong>While your pack is on its way (next 48 hours from ${cfg.email}):</strong><br/>
+          1. We'll email your Scheme Principles Pack, next Zoom Q&amp;A invite, and Stage 1 ${fmtAud(cfg.depositAmountAud)} deposit instructions once custody opens.<br/>
+          2. Pass on any property or trigger an <strong>immediate single-use automated refund</strong> before opt-in (less gateway fees at cost; $0 Headwater admin fees).<br/>
+          3. <strong>Recommended right now:</strong> stress-test NSW vs QLD transfer duty and drought holding levies or pre-submit your toughest question below.
+          ${bridgeButtons}
         `;
       } else {
         nextBox.innerHTML = `
-          <strong>What happens next (free, zero obligation):</strong><br/>
-          1. Within 48 hours we'll email your <strong>Scheme Principles Pack</strong> and next live Zoom Q&amp;A invite from <strong>${cfg.email}</strong>.<br/>
+          <strong>While your Principles Pack arrives (within 48 hours from ${cfg.email}):</strong><br/>
+          1. Check your inbox for your Scheme Principles Pack and next live Melbourne / National Zoom Q&amp;A invite.<br/>
           2. Bring any sharp questions on Australian legal structuring, NSW/QLD planning pathways, or raw-land financing.<br/>
-          3. Only place a Stage 1 refundable ${fmtAud(cfg.depositAmountAud)} deposit later if the principles and numbers stack up for you.
+          3. <strong>Recommended right now:</strong> compare NSW vs QLD stamp duty &amp; s10AA/s53 land-tax exemptions or send your #1 question ahead of the briefing.
+          ${bridgeButtons}
         `;
       }
+      void corridorParam;
     }
 
     form.reset();

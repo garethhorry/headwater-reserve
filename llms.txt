@@ -21,6 +21,7 @@
 
 ## Key Pages
 - [Home & Interactive 2026 Upfront Payment Estimator](https://headwaterreserve.com/): Core thesis, build-cost arbitrage benchmark, 5-stage payment schedule, 3 target corridors, governance roadmap, and Legal & Residency FAQ.
+- [NSW vs QLD Rural Transfer Duty & Land Tax Calculator](https://headwaterreserve.com/land-tax-calculator.html): Interactive 2026 calculator comparing NSW vs QLD transfer duty brackets, NSW s10AA and QLD s53 primary-production agistment land-tax exemptions, and zero-agistment drought stress levies per household.
 - [About Us & Founder Story](https://headwaterreserve.com/about.html): Background on Melbourne founder Gareth Horry (20+ years in commercial management and quantity surveying) and operating principles.
 - [Stage 1 Refundable Deposit Terms](https://headwaterreserve.com/terms.html): Custody segregation, automated single-use refund workflow, gateway fee pass-through, and governing law (Victoria, Australia).
 - [Privacy Policy](https://headwaterreserve.com/privacy.html): Australian Privacy Principles (APP) aligned data handling, cookie-less Cloudflare Web Analytics, and 7-business-day deletion guarantee.
